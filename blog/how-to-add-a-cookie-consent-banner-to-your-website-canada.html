@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>How to add a cookie consent banner to your website in Canada: a practical guide for small businesses | Webloped Blog</title>
+  <meta name="description" content="How to add a cookie consent banner to your website in Canada: what PIPEDA and Quebec Law 25 actually require, how to audit your cookies, pick a consent tool, install it in the right order, and test that tracking really waits for consent.">
+  <link rel="canonical" href="https://webloped.ca/blog/how-to-add-a-cookie-consent-banner-to-your-website-canada.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Webloped">
+  <meta property="og:title" content="How to add a cookie consent banner to your website in Canada: a practical guide for small businesses">
+  <meta property="og:description" content="A cookie banner is not a decoration. It is the switch that decides whether your site tracks visitors before they agree. Here is how to add one properly on a Canadian small business website.">
+  <meta property="og:url" content="https://webloped.ca/blog/how-to-add-a-cookie-consent-banner-to-your-website-canada.html">
+  <meta property="og:image" content="https://webloped.ca/assets/img/og-card.jpg">
+  <link rel="icon" href="../assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"How to add a cookie consent banner to your website in Canada: a practical guide for small businesses","description":"How to add a cookie consent banner to your website in Canada: what PIPEDA and Quebec Law 25 actually require, how to audit your cookies, pick a consent tool, install it in the right order, and test that tracking really waits for consent.","datePublished":"2026-12-01","author":{"@type":"Organization","name":"Webloped","url":"https://webloped.ca"},"publisher":{"@type":"Organization","name":"Webloped","url":"https://webloped.ca"},"mainEntityOfPage":"https://webloped.ca/blog/how-to-add-a-cookie-consent-banner-to-your-website-canada.html"}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a cookie consent banner if my website only uses Google Analytics?","acceptedAnswer":{"@type":"Answer","text":"Yes, in most cases. Google Analytics sets cookies and collects identifiers such as IP addresses and device information, which count as personal information under PIPEDA. The Office of the Privacy Commissioner has said that tracking for advertising and analytics purposes needs meaningful, opt-in consent. A banner that loads Analytics only after the visitor accepts is the straightforward way to meet that expectation."}},{"@type":"Question","name":"Do I need a cookie banner if I only do business in Canada and have no European visitors?","acceptedAnswer":{"@type":"Answer","text":"You still need to think about consent, because PIPEDA applies to your Canadian visitors regardless of Europe. What changes is the strictness of the model: for visitors in Canada outside Quebec, the OPC accepts a clear notice with an easy opt-out for some lower-risk tracking, while express opt-in is expected for behavioural advertising and analytics. Quebec's Law 25 is stricter and closer to the European model. And if anyone from the EU or UK visits your site, the GDPR applies to that visit, so most Canadian businesses simply use one clear opt-in banner for everyone."}},{"@type":"Question","name":"What happens if my website does not have a cookie consent banner?","acceptedAnswer":{"@type":"Answer","text":"There is no automatic fine for missing a banner, and PIPEDA does not name cookie banners specifically. The risk is a complaint to the Office of the Privacy Commissioner or a provincial privacy regulator, which can lead to an investigation, a published finding, and an order to change your practices. Quebec's Law 25 does carry fines for privacy failures, and Google can also restrict advertising features when consent signals are missing. The bigger everyday cost is trust: visitors increasingly notice when a site tracks them without asking."}},{"@type":"Question","name":"Will a cookie banner slow down my website?","acceptedAnswer":{"@type":"Answer","text":"A well-built banner adds very little load, usually a small script that runs before your tracking scripts. In practice it can make your site faster for visitors who decline, because the analytics, advertising, and chat scripts they refused never load at all. The banners that slow a site down are the ones added on top of everything else without removing old tracking code, so a cookie audit that removes trackers you no longer use often improves speed at the same time."}}]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header on-dark">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Webloped - home">
+        <img src="../assets/img/logo-w.png" alt="" width="40" height="40">
+        <span class="brand-name">Webloped</span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../services.html">Services</a></li>
+          <li><a href="../pricing.html">Pricing</a></li>
+          <li><a href="index.html" aria-current="page">Blog</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary header-cta" href="../contact.html">Get a project quote</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+          <path d="M1 1h20M1 8h20M1 15h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <section class="page-hero on-dark" aria-labelledby="post-title">
+        <div class="wrap">
+          <nav class="case-crumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html" aria-current="page">Blog</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Cookie consent banner for your website</span>
+          </nav>
+          <div class="section-head">
+            <p class="eyebrow">Webloped blog · 26 min read</p>
+            <h1 id="post-title">How to add a cookie consent banner to your website in Canada</h1>
+            <p class="section-lede">How to add a cookie consent banner to your website in Canada: what the law actually requires, how to find out what your site tracks, how to pick a consent tool, and how to install it so tracking really waits for permission. A practical guide for Canadian small businesses, with the wording and the tests included.</p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="wrap">
+          <div class="prose">
+            <h2>The short answer</h2>
+            <p>A cookie consent banner is the small box that asks visitors whether your website may set cookies and run tracking scripts. Adding one properly takes about an afternoon, and it has four parts: find out what your site actually sets, choose a consent tool, install it so it loads before any tracking script, and test that nothing non-essential runs until the visitor says yes.</p>
+            <p>The reason it matters in Canada is PIPEDA, the federal privacy law. It requires meaningful consent before you collect personal information, and cookies and trackers collect personal information such as IP addresses, device details, and browsing behaviour. The Office of the Privacy Commissioner has said that tracking for advertising and analytics needs opt-in consent, not just a note buried in a privacy policy. Quebec's Law 25 is stricter still, and it applies to any business that collects personal information from people in Quebec, even if your business is in another province.</p>
+            <p>This guide is general information about Canadian rules, not legal advice. If you are unsure how PIPEDA or a provincial privacy law applies to your business in a specific way, talk to a lawyer who works in Canadian business law before you decide anything. What follows is the practical side: what to check, what to install, and how to know it works.</p>
+
+            <h2>Do Canadian small businesses actually need a cookie banner?</h2>
+            <p>Canada does not have a single cookie law like the European Union does. Cookies are regulated through PIPEDA and the substantially similar provincial privacy laws in British Columbia, Alberta, and Quebec. That confuses a lot of business owners, because the answer is never a simple yes or no. It depends on what your site sets.</p>
+            <p><strong>If your site sets only strictly necessary cookies, you probably do not need a banner.</strong> A strictly necessary cookie is one the site needs to work at all: remembering what is in a shopping cart, keeping someone logged in, or remembering a security setting. A brochure site with no analytics, no advertising pixel, no embedded video, and no chat widget may set nothing beyond that, and then a banner would be asking permission for something you do not do. Most small business sites are not in this group, though, because most of them run at least one of the things below.</p>
+            <p><strong>If your site runs Google Analytics, a Facebook pixel, Google Ads, an embedded YouTube video, a chat widget, or a social media feed, you need consent.</strong> Each of these sets cookies or collects identifiers that count as personal information. Analytics tracks which pages a person visits and how long they stay. An advertising pixel follows them to other sites. An embedded YouTube video can set tracking cookies even before anyone presses play. A chat widget can log an IP address and a page history. If any of these run on your site, a banner is the mechanism that asks first.</p>
+            <p><strong>Quebec raises the bar.</strong> Quebec's Law 25, which modernized the province's privacy rules, requires clear, plain-language information about what is collected and why, and consent that is freely given for a specific purpose. It also gives the Commission d'acces a l'information the power to fine businesses for privacy failures. If you sell to Quebec customers, or if Quebec visitors find your site through search, the stricter standard is the one to build to. Many Canadian businesses simply build to the Quebec standard for everyone, because running two different consent experiences is more work than running one good one.</p>
+            <p><strong>European visitors bring the GDPR with them.</strong> If someone in the EU or the UK visits your site, European privacy law applies to that visit, and it requires opt-in consent before non-essential cookies are set. You cannot reliably know where every visitor is before the page loads, so a banner that asks first and blocks tracking until consent is given covers the European case too. This is the main reason most consent tools default to an opt-in model rather than a notice-only model.</p>
+            <p>One more thing worth saying plainly: a banner does not make a site compliant on its own. It is one part of a privacy setup that also includes a privacy policy that says what you collect, forms that only ask for what you need, and a way for people to withdraw consent later. Our guide to <a href="do-i-need-a-privacy-policy-on-my-website-canada.html">whether you need a privacy policy on your website</a> covers the policy side, and our guide to <a href="how-to-collect-email-addresses-on-your-website.html">collecting email addresses on your website</a> covers the CASL rules for your email list.</p>
+
+            <h2>What a good cookie banner does, and what a bad one does</h2>
+            <p>Most of the cookie banners you see on the web are decorations. They announce that the site uses cookies, offer a single "Accept" button, and change nothing about what the site actually does. A visitor who clicks nothing is tracked anyway, and a visitor who clicks "Accept" has no idea what they accepted. That kind of banner is worse than no banner at all, because it creates a false record of consent while the site keeps tracking.</p>
+            <p>A banner that works does five things:</p>
+            <ul>
+              <li><strong>It asks before tracking starts.</strong> No analytics, advertising, or third-party script runs until the visitor makes a choice. This is called prior blocking, and it is the single most important feature. If your analytics fires on page load and the banner only appears afterwards, the banner is not doing its job.</li>
+              <li><strong>It offers a real choice.</strong> "Accept all" and "Reject all" sit side by side, equally easy to click, and there is a "Customize" or "Manage preferences" option that lets a visitor accept analytics but refuse advertising, or the other way around. A banner with only an "Accept" button, or with the reject option hidden two screens deep, is a dark pattern, and regulators in Canada and Europe have both called that out.</li>
+              <li><strong>It explains in plain language.</strong> One or two short sentences about what cookies do on your site, in words a customer would understand, with a link to the full privacy policy. No legal jargon, no wall of text, and no pre-ticked boxes. Pre-ticked consent boxes do not count as consent under PIPEDA or Quebec's Law 25.</li>
+              <li><strong>It remembers the choice and lets people change it.</strong> Once a visitor decides, the banner should not pop up again on every visit. And there should be a link in the footer, usually labelled "Cookie settings" or "Privacy preferences", that reopens the choices so someone can change their mind. Consent that cannot be withdrawn is not freely given.</li>
+              <li><strong>It keeps a record.</strong> A consent tool should log what each visitor chose and when, so that if anyone ever asks, you can show that consent was actually given. You do not need to keep personal details about the visitor for this, just the choice, the time, and the version of the banner they saw.</li>
+            </ul>
+            <p>Notice what is not on this list: a banner that covers the whole screen, a banner that blocks the page until someone clicks, or a banner written to trick people into accepting. Those approaches hurt your business directly. A full-screen wall drives visitors away, and a tricked acceptance is worth nothing if it is ever challenged. The banner should be visible and honest, and then get out of the way.</p>
+
+            <h2>Step 1: Find out what your site actually sets</h2>
+            <p>Before you install anything, find out what your site is already doing. Most small business owners are surprised by this list, because tracking accumulates quietly: a plugin added two years ago, an analytics script a previous designer installed, a social feed that loads a tracker with every page.</p>
+            <p><strong>Check your browser.</strong> Open your site in a private or incognito window, right-click and choose Inspect, then open the Application tab in Chrome or the Storage tab in Firefox and look at Cookies. Click through a few pages and note every cookie name and which domain set it. Anything from a domain that is not yours, such as google.com, facebook.com, or youtube.com, is a third-party tracker, and you should know why it is there.</p>
+            <p><strong>Use a free scanner.</strong> Several free tools will crawl your site and list every cookie and tracker it finds, grouped by category. A scanner catches things the browser check misses, such as scripts that only fire on certain pages, or a booking widget that only loads on the contact page. Run the scan on your homepage and on your two or three most visited pages, not only the homepage.</p>
+            <p><strong>List your third-party tools.</strong> Write down every service connected to your site: Google Analytics, Google Ads, the Facebook or Meta pixel, a chat widget, a booking system, an email signup form, embedded maps, embedded videos, a review widget, and any social media feed. Each one is a source of cookies or data collection, and each one needs a category in your banner. If you find a tool you no longer use, remove it now: fewer trackers means a simpler banner, a faster site, and less to explain in your privacy policy.</p>
+            <p><strong>Sort what you found into four categories.</strong> This is the standard grouping every consent tool uses, and it is the grouping your visitors will see:</p>
+            <ul>
+              <li><strong>Strictly necessary.</strong> The site does not work without these: cart contents, login sessions, security settings, load balancing. These run without consent, and your banner should say so.</li>
+              <li><strong>Preferences or functionality.</strong> Things that remember a visitor's choices, such as language, region, or a video volume setting. Useful, but the site still works without them.</li>
+              <li><strong>Analytics or statistics.</strong> Google Analytics and similar tools that measure traffic and behaviour. This is the category most small business sites need consent for.</li>
+              <li><strong>Marketing or advertising.</strong> Advertising pixels, remarketing tags, and social media trackers that follow visitors across sites. This category always needs opt-in consent.</li>
+            </ul>
+            <p>Keep this list. It becomes the list of categories in your banner, the list of cookies in your privacy policy, and the checklist you test against in Step 6. If you run a <a href="how-to-do-a-website-audit-for-small-business.html">website audit</a>, this cookie inventory belongs in it.</p>
+
+            <h2>Step 2: Choose your consent model</h2>
+            <p>There are two main models, and the right one depends on who visits your site and what you track. Getting this choice right matters more than which tool you pick, because the tool only enforces the model you configure.</p>
+            <p><strong>Opt-in, also called prior consent.</strong> Nothing non-essential runs until the visitor actively accepts it. The visitor clicks "Accept all", or opens the preferences and turns on the categories they are comfortable with. This is the European standard under the GDPR, it is what Quebec's Law 25 expects, and it is what the Office of the Privacy Commissioner has pointed to for behavioural advertising and analytics. If your site has visitors from Quebec or Europe, or if you run advertising pixels, this is the model to use.</p>
+            <p><strong>Notice with opt-out.</strong> The banner tells visitors what you collect and gives them an easy way to refuse, but tracking runs unless they object. The OPC has accepted this model for some lower-risk tracking where the information is not sensitive and the opt-out is genuinely easy to find and use. It is a weaker model, and it is not accepted for advertising tracking or in Quebec. It also ages badly: as privacy expectations tighten, a notice-only banner is the first thing that looks outdated.</p>
+            <p>For most Canadian small businesses, the practical answer is opt-in for everyone. It is the strictest model, so it covers Quebec, Europe, and the OPC's expectations in one setup, and it is the model every consent tool supports out of the box. The cost is small: a few visitors will decline analytics, and your traffic numbers will drop slightly. That drop is not lost customers. It is the removal of visits you were counting without permission, and the numbers you keep are the honest ones.</p>
+            <p>One decision inside the model is whether to use Google Consent Mode. If you run Google Analytics or Google Ads, Consent Mode lets Google adjust how it collects data based on what the visitor chose, instead of simply switching analytics off entirely. When a visitor declines, Google can still count the visit in an aggregated, privacy-safe way without setting cookies or identifying the person. It takes a few extra settings in Google Tag Manager or in your consent tool, and it is worth turning on if you rely on Google's numbers for decisions. Our guide to <a href="how-to-set-up-google-analytics.html">setting up Google Analytics</a> explains the setup, and most consent tools now include a Consent Mode option you can switch on.</p>
+
+            <h2>Step 3: Pick a consent tool</h2>
+            <p>You have three ways to put a banner on your site. All three can work. The right one depends on your platform and how much control you want.</p>
+            <p><strong>A dedicated consent management platform, or CMP.</strong> These are services built only for this job: they scan your site, categorize the cookies, show the banner, block scripts until consent is given, and keep the consent records. Several offer a free tier for small sites with limited pages, and paid plans are usually a modest monthly subscription charged in CAD or USD. They work on any website, because you add one script to your site and configure the rest in their dashboard. This is the best option for a custom-built site, and for any business that wants the blocking and the records handled properly without writing code.</p>
+            <p><strong>A plugin or app for your platform.</strong> If you run WordPress, Wix, Squarespace, or Shopify, there are plugins and built-in features that add a banner without a separate service. WordPress has several well-established cookie plugins, Wix and Squarespace have built-in cookie banners in their settings, and Shopify has a privacy settings section with a banner option. These are usually the cheapest and simplest route, and for a small site they are often enough. The thing to check before you commit is whether the plugin actually blocks scripts before consent, or only shows a banner while the scripts run anyway. Many free banner plugins only do the second, which is decoration, not consent.</p>
+            <p><strong>A hand-built banner.</strong> A developer can build a banner into your site directly, with a small script that holds back the tracking tags until the visitor chooses. This gives you full control over the design and the wording, and there is no monthly fee. It also means someone has to maintain it: when you add a new tracker, the banner has to be updated, and when the law changes, the code has to change too. For most small businesses, a CMP or a plugin is the better trade, because the maintenance is someone else's job.</p>
+            <p>Whichever route you take, check four things before you commit: it blocks non-essential scripts before consent, it offers Accept, Reject, and Customize as equal choices, it lets visitors reopen their preferences from the footer, and it keeps a record of consent choices. If a tool fails any of those four, keep looking.</p>
+
+            <h2>Step 4: Install it in the right order</h2>
+            <p>The order the scripts load in is the whole job. A consent tool only works if it runs before the things it is supposed to control. Get this wrong and the banner appears while Analytics has already fired, which is the most common mistake on small business sites.</p>
+            <p><strong>Put the consent script first.</strong> The consent tool's script goes at the top of the head section of every page, before Google Analytics, before the Meta pixel, before the chat widget, and before any embedded video or map. Most CMPs give you one snippet to paste, and their instructions will say to place it first. Follow that exactly, and do not let another plugin or a theme setting move it down the page.</p>
+            <p><strong>Route your tracking through the consent tool.</strong> This is the step people skip. Adding the banner is not enough; your tracking scripts have to be told to wait. There are two ways to do it. The clean way is to move the tags into Google Tag Manager and set each tag to fire only when the matching consent category is granted, which most CMPs connect to automatically. The simpler way, on WordPress and similar platforms, is to let the CMP or plugin handle it: it rewrites the tracking scripts so they stay paused until consent is given. Either way, the test in Step 6 is how you confirm it actually happened.</p>
+            <p><strong>Set the categories to match your audit.</strong> Use the four categories from Step 1, and assign each tracker to the right one. Analytics goes under analytics, the advertising pixel goes under marketing, the chat widget usually goes under functionality or marketing depending on whether it tracks, and the strictly necessary cookies are listed but not blocked. If a tool does not fit any category, do not guess: look up what it sets, or remove it.</p>
+            <p><strong>Make the banner appear on every page.</strong> A visitor can land on any page from Google, not only the homepage, so the consent script has to load site-wide. On WordPress that means adding it through the theme header or the plugin, not pasting it into a single page. On Wix, Squarespace, and Shopify, the built-in banner is site-wide by default. Check the second page a visitor might land on, such as a service page or a blog post, and confirm the banner appears there too.</p>
+            <p><strong>Do not load the banner from a pop-up plugin.</strong> A cookie banner is not a marketing pop-up, and it should not be built with the same tool as your newsletter signup or your discount offer. Pop-up tools load late, they do not block scripts, and they do not keep consent records. Use a tool built for consent, and keep the marketing pop-ups separate.</p>
+
+            <h2>Step 5: Write banner wording people understand</h2>
+            <p>The wording is where most banners fail. They are written by lawyers, or copied from a template, and they say nothing a customer can act on. A good banner is short, honest, and specific to your site.</p>
+            <p>Here is a wording pattern that works for a typical small business site, and you can adapt it freely:</p>
+            <p><strong>Headline:</strong> "We use cookies to understand how visitors use our site and to show relevant ads."</p>
+            <p><strong>Body:</strong> "We use cookies for website analytics and advertising. You can accept all cookies, reject them, or choose which types to allow. Read our privacy policy to see exactly what we collect."</p>
+            <p><strong>Buttons:</strong> "Accept all", "Reject all", and "Customize".</p>
+            <p>Three rules apply to the wording. First, say what the cookies are for, not just that they exist. "We use cookies" tells the visitor nothing. "We use cookies to measure traffic and to show ads" tells them enough to decide. Second, name the tools if they are well known: "Google Analytics" and "the Meta pixel" mean more to people than "third-party analytics providers". Third, do not use language that pushes one answer. "Accept all cookies for the best experience" is a nudge, and regulators have treated that kind of wording as a dark pattern. Both choices should sound equally normal.</p>
+            <p>The preferences screen deserves the same care. Each category gets one plain sentence: "Analytics: helps us see which pages people visit, so we know what to improve." "Marketing: lets us show ads to people who visited our site." No category should be pre-ticked, and the "Strictly necessary" category should be marked as always on, with a sentence explaining why it cannot be switched off.</p>
+
+            <h2>Step 6: Test it like a visitor would</h2>
+            <p>Testing is the step that separates a working banner from a decorative one, and it takes about fifteen minutes. Do it in a private window, because your normal browser already has your consent stored, and you need to see what a first-time visitor sees.</p>
+            <p><strong>Test 1: nothing runs before consent.</strong> Open your site in a private window and do not touch the banner. Open the browser's developer tools, go to the Network tab, and reload the page. Look for requests to google-analytics.com, facebook.com, or any advertising domain. If you see them before you clicked anything, the blocking is not working, and you need to go back to Step 4. The banner is on the screen, but the tracking started anyway.</p>
+            <p><strong>Test 2: rejecting stops the tracking.</strong> Still in the private window, click "Reject all" and reload the page. Check the Network tab again and check the cookies in the Application or Storage tab. Analytics and advertising cookies should be absent. Then check that the site still works properly: the menu, the form, and the booking link should all behave normally without the trackers.</p>
+            <p><strong>Test 3: accepting turns it on.</strong> Clear the site data, reload, and this time click "Accept all". Analytics and advertising requests should now appear in the Network tab. This confirms the banner is connected to the tags, not just showing and hiding.</p>
+            <p><strong>Test 4: the choice sticks.</strong> Reload the page after accepting. The banner should not appear again. Then find the "Cookie settings" link in the footer, click it, and confirm the preferences screen reopens with your choices shown. Change one category, save, and check that the matching tracker stops or starts accordingly.</p>
+            <p><strong>Test 5: the phone test.</strong> Repeat the first test on your phone, in a private tab. The banner should be readable without zooming, the buttons should be big enough to tap, and the banner should not cover the phone number or the contact button. If the banner covers the whole screen on a phone, shrink it or move it to the bottom of the screen.</p>
+            <p>Run these tests again every time you add a new tool to the site. A new chat widget, a new booking system, or a new advertising campaign can quietly add a tracker that your banner does not know about, and the only way to catch it is to test.</p>
+
+            <h2>Step 7: Connect it to your privacy policy and footer</h2>
+            <p>The banner and the privacy policy are two halves of the same thing. The banner asks, and the policy explains. If they disagree, or if the policy does not mention the cookies the banner lists, the setup looks sloppy and a regulator will notice.</p>
+            <p><strong>Update the privacy policy.</strong> Add a cookies section that lists the categories from Step 1, names the main tools, and says how long the cookies last and how a visitor can withdraw consent. The policy should also say who to contact with a privacy question, which is usually the business owner or a named contact email. Our guide to <a href="do-i-need-a-privacy-policy-on-my-website-canada.html">whether you need a privacy policy</a> walks through what that page should include, and our guide to <a href="do-i-need-terms-and-conditions-on-my-website-canada.html">terms and conditions for Canadian websites</a> covers the related page that many businesses add at the same time.</p>
+            <p><strong>Add a "Cookie settings" link to the footer.</strong> It should sit next to the privacy policy link, on every page, and it should reopen the preferences screen. This is the mechanism that lets someone withdraw consent, and PIPEDA expects withdrawal to be as easy as giving consent was. If your consent tool does not provide a footer link automatically, ask your web designer to add one that triggers the preferences screen.</p>
+            <p><strong>Set a sensible consent expiry.</strong> Most consent tools let you choose how long a visitor's choice is remembered before the banner asks again. Six to twelve months is a common choice for a small business site. Shorter than that and regular visitors get annoyed. Longer than that and the record goes stale. Whatever you choose, write it down, because it is part of your privacy setup, and it should match what the policy says.</p>
+            <p><strong>Keep the records.</strong> Your consent tool keeps a log of choices. Make sure it is turned on, and know where to find it. You do not need to check it every day, but if a customer ever asks what you collect about them, or if a regulator ever asks how you got consent, that log is the answer.</p>
+
+            <h2>How this works on WordPress, Wix, Squarespace, and Shopify</h2>
+            <p>The steps above are the same everywhere, but the mechanics change with the platform. Here is what each one looks like in practice.</p>
+            <p><strong>WordPress.</strong> Install a cookie consent plugin that supports prior blocking, and connect it to Google Tag Manager or to the plugin's own script blocking. The common failure on WordPress is installing a banner plugin while Analytics is still hard-coded in the theme or in another plugin, so the banner shows but the tracking runs anyway. After installing, run the Step 6 tests, and if Analytics still fires before consent, move the Analytics tag into Tag Manager and set it to wait for consent. Also check that your caching plugin is not serving a cached page with the old scripts.</p>
+            <p><strong>Wix.</strong> Wix has a built-in cookie banner in the site settings, under Privacy and Cookies. Turn it on, choose the layout, and Wix handles the blocking for the apps it controls. The catch is third-party code: if you added a custom tracking script through the tracking tools section or an HTML embed, Wix may not block it automatically, and you will need to check it the same way as any other site.</p>
+            <p><strong>Squarespace.</strong> Squarespace also has a built-in cookie banner, in Settings, then Privacy, then Cookie Banner. It covers Squarespace's own analytics and the integrations you enable through the settings panel. Custom code injected into the site header is not automatically blocked, so anything you added by hand needs the same treatment as on any other platform.</p>
+            <p><strong>Shopify.</strong> Shopify has a privacy settings section with a cookie banner option, and it integrates with Shopify's own analytics and with the consent settings of the apps you install. The banner is turned on in Settings, then Customer privacy. Because a store sets more cookies than a brochure site, including cart and checkout cookies, check that the strictly necessary category is set correctly so the checkout keeps working when a visitor rejects everything else. Test a full checkout in a private window after turning the banner on.</p>
+            <p>If your site was built for you by a designer or an agency, ask them which of these applies to your site, and ask them to show you the Step 6 test passing. A banner is a small job, and a good designer will run the test as part of the work. Our guide to <a href="how-to-choose-a-web-designer-canada.html">choosing a web designer in Canada</a> includes the questions to ask before you hire someone for work like this.</p>
+
+            <h2>Common mistakes that undo the whole thing</h2>
+            <p>Most cookie banners fail in the same few ways. Check for these before you call the job done.</p>
+            <ul>
+              <li><strong>The banner loads after the trackers.</strong> The consent script is pasted at the bottom of the page, or a plugin loads it late, so Analytics fires first and the banner appears second. The fix is Step 4: consent first, everything else after.</li>
+              <li><strong>The banner only has an Accept button.</strong> No reject option, or a reject option buried in a settings screen. Visitors cannot refuse, so the consent is not freely given, and the banner is not doing its job.</li>
+              <li><strong>Pre-ticked boxes.</strong> The preferences screen opens with analytics and marketing already switched on. Pre-ticked consent does not count under PIPEDA or Quebec's Law 25, and it is one of the first things a regulator looks for.</li>
+              <li><strong>The banner is only on the homepage.</strong> A visitor who lands on a service page from Google never sees it, and is tracked without being asked. The script has to load site-wide.</li>
+              <li><strong>Nobody updates it.</strong> The business adds a chat widget or a new ad campaign, and the banner still lists the old cookies. The privacy policy says one thing, the banner says another, and the new tracker runs without consent. Re-run the Step 1 audit whenever you add a tool.</li>
+              <li><strong>It is written to trick people.</strong> "Accept all for the best experience" in a big bright button, with "Reject" in small grey text, or a banner that makes the close button mean "Accept". Tricks like these are dark patterns, they erode trust, and regulators have called them out by name.</li>
+              <li><strong>It blocks the site on a phone.</strong> A full-screen banner that covers the content, the phone number, and the contact button, with no way to dismiss it without accepting. Visitors leave instead of choosing, and the business loses the enquiry the site exists to get.</li>
+            </ul>
+
+            <h2>FAQ</h2>
+
+            <h3>Do I need a cookie consent banner if my website only uses Google Analytics?</h3>
+            <p>Yes, in most cases. Google Analytics sets cookies and collects identifiers such as IP addresses and device information, which count as personal information under PIPEDA. The Office of the Privacy Commissioner has said that tracking for advertising and analytics purposes needs meaningful, opt-in consent. A banner that loads Analytics only after the visitor accepts is the straightforward way to meet that expectation. Our guide to <a href="how-to-set-up-google-analytics.html">setting up Google Analytics</a> covers the setup, and turning on Google Consent Mode lets Analytics adjust to the visitor's choice instead of switching off entirely.</p>
+
+            <h3>Do I need a cookie banner if I only do business in Canada and have no European visitors?</h3>
+            <p>You still need to think about consent, because PIPEDA applies to your Canadian visitors regardless of Europe. What changes is the strictness of the model: for visitors in Canada outside Quebec, the OPC accepts a clear notice with an easy opt-out for some lower-risk tracking, while express opt-in is expected for behavioural advertising and analytics. Quebec's Law 25 is stricter and closer to the European model. And if anyone from the EU or UK visits your site, the GDPR applies to that visit, so most Canadian businesses simply use one clear opt-in banner for everyone.</p>
+
+            <h3>What happens if my website does not have a cookie consent banner?</h3>
+            <p>There is no automatic fine for missing a banner, and PIPEDA does not name cookie banners specifically. The risk is a complaint to the Office of the Privacy Commissioner or a provincial privacy regulator, which can lead to an investigation, a published finding, and an order to change your practices. Quebec's Law 25 does carry fines for privacy failures, and Google can also restrict advertising features when consent signals are missing. The bigger everyday cost is trust: visitors increasingly notice when a site tracks them without asking.</p>
+
+            <h3>Will a cookie banner slow down my website?</h3>
+            <p>A well-built banner adds very little load, usually a small script that runs before your tracking scripts. In practice it can make your site faster for visitors who decline, because the analytics, advertising, and chat scripts they refused never load at all. The banners that slow a site down are the ones added on top of everything else without removing old tracking code, so a cookie audit that removes trackers you no longer use often improves speed at the same time. Our guide to <a href="how-to-make-your-website-load-faster.html">making your website load faster</a> covers the other usual culprits.</p>
+
+            <h2>How Webloped works</h2>
+            <p>We are a web design and AI automation company based in Cambridge, Ontario. If your site needs a cookie banner, a privacy policy that matches it, or a check that your current setup actually blocks tracking before consent, we can set it up and show you the test passing. <a href="../contact.html">Send us a message</a> or <a href="mailto:contact@webloped.ca">email us directly</a> and we will sort it out with a <strong>fixed quote in CAD before any work starts</strong>. <a href="../services.html">See our services</a> or check <a href="../pricing.html">how pricing works</a> first if you prefer.</p>
+
+          </div>
+        </div>
+      </section>
+    </article>
+    <section class="cta-band on-dark" aria-labelledby="cta-title">
+      <div class="wrap cta-inner">
+        <p class="eyebrow">Ready when you are</p>
+        <h2 id="cta-title">Let's build your <span class="grad-text">best salesperson.</span></h2>
+        <p class="cta-sub">Tell us about your project - we'll reply with next steps and a fixed quote in CAD.</p>
+        <a class="btn btn-primary btn-lg" href="../contact.html">Get a project quote <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer on-dark">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../assets/img/logo-w.png" alt="" width="44" height="44">
+          <p>Web design &amp; AI automation.<br>Cambridge, Ontario, Canada.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../services.html">Services</a></li>
+            <li><a href="../pricing.html">Pricing</a></li>
+            <li><a href="index.html" aria-current="page">Blog</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <a href="mailto:contact@webloped.ca">contact@webloped.ca</a>
+          <a href="tel:+16476947001">+1 (647) 694-7001</a>
+          <a href="https://calendly.com/webloped/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 Webloped. All rights reserved.</span>
+        <span>Design preview - not the live site.</span>
+      </div>
+      <p class="footer-word" aria-hidden="true">Webloped</p>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
