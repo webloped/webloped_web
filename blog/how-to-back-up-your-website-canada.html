@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to back up your website: a practical guide for Canadian small businesses | Webloped Blog</title>
+  <meta name="description" content="How to back up your website: a practical guide for Canadian small businesses covering what a full backup includes, host backups, WordPress plugins, Wix and Shopify, the 3-2-1 rule, backup schedules, and how to test a restore.">
+  <link rel="canonical" href="https://webloped.ca/blog/how-to-back-up-your-website-canada.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Webloped">
+  <meta property="og:title" content="How to back up your website: a practical guide for Canadian small businesses">
+  <meta property="og:description" content="How to back up your website: what a full backup includes, how to make your own copy, where to store it, how often to run it, and how to test that a restore actually works.">
+  <meta property="og:url" content="https://webloped.ca/blog/how-to-back-up-your-website-canada.html">
+  <meta property="og:image" content="https://webloped.ca/assets/img/og-card.jpg">
+  <link rel="icon" href="../assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"How to back up your website: a practical guide for Canadian small businesses","description":"How to back up your website: a practical guide for Canadian small businesses covering what a full backup includes, host backups, WordPress plugins, Wix and Shopify, the 3-2-1 rule, backup schedules, and how to test a restore.","datePublished":"2026-12-02","author":{"@type":"Organization","name":"Webloped","url":"https://webloped.ca"},"publisher":{"@type":"Organization","name":"Webloped","url":"https://webloped.ca"},"mainEntityOfPage":"https://webloped.ca/blog/how-to-back-up-your-website-canada.html"}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header on-dark">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Webloped - home">
+        <img src="../assets/img/logo-w.png" alt="" width="40" height="40">
+        <span class="brand-name">Webloped</span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../services.html">Services</a></li>
+          <li><a href="../pricing.html">Pricing</a></li>
+          <li><a href="index.html" aria-current="page">Blog</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary header-cta" href="../contact.html">Get a project quote</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+          <path d="M1 1h20M1 8h20M1 15h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <section class="page-hero on-dark" aria-labelledby="post-title">
+        <div class="wrap">
+          <nav class="case-crumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html" aria-current="page">Blog</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Website maintenance</span>
+          </nav>
+          <div class="section-head">
+            <p class="eyebrow">Webloped blog · 18 min read</p>
+            <h1 id="post-title">How to back up your website: a practical guide for Canadian small businesses</h1>
+            <p class="section-lede">A backup is the one safety net that turns a hacked site, a bad update, or a hosting failure from a rebuild into a bad afternoon. Here is how to set one up properly, and how to know it will actually work when you need it.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section" aria-label="Article">
+        <div class="wrap">
+          <div class="prose">
+            <p>Most small business owners never think about backing up their website until the day they need one. A plugin update breaks the homepage. A staff member deletes the wrong page. A hosting account gets suspended over a billing problem. Or the site gets hacked, and the cleanup starts with a question nobody can answer: do we have a copy of the site from before this happened?</p>
+            <p>Learning how to back up your website is not a technical project. It is a short setup job followed by a habit: make a copy on a schedule, keep it somewhere other than your web server, and test once that you can put it back. This guide walks through each step in plain language, with the Canadian details that matter, such as where your copies live, what privacy law expects of customer data in a backup, and the questions to ask a Canadian host before you trust their automatic backups.</p>
+
+            <h2>The short answer</h2>
+            <p>To back up your website, do these six things: find out what your host already saves and what it does not; make your own copy that includes both the site files and the database; store at least one copy away from your web server, such as in a cloud storage account you control; run backups on a schedule that matches how often your site changes; make a fresh backup before every update or redesign; and test a restore at least once, so you know the copy actually works. A backup you have never tested is a hope, not a plan, and a copy stored only on the same server as your site disappears in exactly the situations where you need it most.</p>
+
+            <h2>What a backup actually includes</h2>
+            <p>A full backup of most business websites has two parts, and a copy of only one of them will not restore the site.</p>
+            <p><strong>Files.</strong> These are your theme or template, plugins, uploaded photos and documents, and any custom code. On a WordPress site, this is mostly the wp-content folder plus the files around it. On a static site built only with HTML files, the files are the whole site, and there is no second part.</p>
+            <p><strong>Database.</strong> This holds your page text, blog posts, product listings, form entries, user accounts, and settings. WordPress, WooCommerce, and most store and booking platforms keep this data in a database, not in files. A copy of the files alone will restore a site that looks right but has lost its pages. A copy of the database alone will restore the words with no photos, no design, and no theme.</p>
+            <p>Check that whatever tool you use saves both parts as one matched set, taken at the same time. A database from Tuesday paired with files from Friday can restore a site with mismatched content, missing images, or broken settings. Most backup plugins and hosting tools do this correctly by default, but a manual routine that only downloads the files is a common half-backup, and it is worth checking yours.</p>
+            <p>Some things sit outside the site itself and are not in any website backup. Your domain registration, your DNS records, and your business email accounts live in other places. The section near the end of this guide covers what else to save, because a restored website is no help if you have lost control of the domain that points visitors to it.</p>
+
+            <h2>Step 1: Find out what your host already does</h2>
+            <p>Your answer depends on how your site is built, so start by finding out which situation you are in.</p>
+            <p><strong>Website builders such as Wix, Squarespace, and Shopify.</strong> The platform runs the servers and fixes server problems, so you do not back up a server. What you need to know is what you can get back if something goes wrong with your own content: does the platform keep version history for pages, can you export your products, blog posts, and customer lists, and what happens if your account is closed? Read the platform's current help pages for backup and export, because these rules change. Even on a builder, export what you can and keep your own copies of your product list, blog posts, and photos on your computer.</p>
+            <p><strong>WordPress or another site on a web host.</strong> Many hosts run automatic backups. Some include them in the plan, and others sell them as an add-on. Contact your host's support and ask five questions, and write the answers down:</p>
+            <ul>
+              <li>How often do you back up my site?</li>
+              <li>How many days of backups do you keep?</li>
+              <li>Can I restore a backup myself, or do I have to send a request?</li>
+              <li>Is there a fee to restore?</li>
+              <li>Are backups stored on the same server as my site?</li>
+            </ul>
+            <p>The last question matters most. If the backup sits on the same server and that server fails, or the account is suspended, you lose the site and its backups together. Treat a host backup as one copy, not the whole plan. Our guide to <a href="how-much-does-web-hosting-cost-in-canada.html">web hosting costs in Canada</a> covers what Canadian hosts typically include, and what the cheaper plans quietly leave out.</p>
+
+            <h2>Step 2: Make your own copy</h2>
+            <p>A host backup belongs to the host. Your own copy belongs to you, and it is what saves the site when the host cannot help. You have three common ways to make one.</p>
+            <p><strong>A backup plugin.</strong> For WordPress, this is the easiest option for most owners. A backup plugin saves your files and database on a schedule and sends the copy to a cloud storage account you control, such as Google Drive or Dropbox. Before installing one, check three things: recent reviews, the date of its last update, and whether it backs up both files and the database. A plugin that has not been updated in years can cause problems of its own. Set it to send copies somewhere outside your hosting account, so you have an off-site copy without thinking about it.</p>
+            <p><strong>Your hosting control panel.</strong> Many hosts offer a backup tool in the control panel, often called Backup Wizard or similar. It lets you download a full copy or a database copy to your computer. This works well for a one-time copy before a big change, but it is easy to forget, so it is a poor substitute for an automatic schedule on its own.</p>
+            <p><strong>A manual copy.</strong> A developer can download your files with SFTP and export the database, usually through phpMyAdmin or a command line tool. It takes longer, but it works on any host and gives you complete control over what is saved and where it goes. If you hire someone to do this, ask them to show you where the copy is stored and to write down the steps, so the backup does not depend on one person remembering how it was done.</p>
+            <p>Whichever method you pick, use two of them if you can. A plugin for daily automation plus a manual copy every quarter is a practical combination for a small business, and it protects you when one method quietly stops working.</p>
+
+            <h2>Step 3: Store copies in two places, away from the server</h2>
+            <p>A backup stored only on your web server is not safe. A common guideline is the 3-2-1 rule: keep three copies of your data, on two types of storage, with one copy somewhere off site. For a small business website, that can look simple:</p>
+            <ul>
+              <li>The live site itself.</li>
+              <li>Your host's automatic backup.</li>
+              <li>A copy you control, in a cloud storage account under your own login, plus a copy on a computer or an external drive.</li>
+            </ul>
+            <p>Use a cloud storage account that you own, with your own login and two-factor authentication turned on. Do not store your only off-site copy in an account that belongs to a former employee or a developer you no longer work with. Keep a second copy on a computer or an external drive that is not the same computer you use to edit the site, and keep the drive somewhere safe.</p>
+            <p>Two details matter here. First, encrypt backups before uploading them if they contain customer data, such as names, emails, order histories, or form submissions, and keep the password or key somewhere the business controls and more than one person knows how to find. Second, decide how long to keep copies: a practical retention pattern is daily backups for 7 days, weekly backups for 30 days, and monthly backups for 12 months. That gives you a recent copy for a quick restore and an older copy for a problem that went unnoticed for weeks.</p>
+
+            <h2>Step 4: Set a schedule that fits how often your site changes</h2>
+            <p>Match the schedule to how often the site changes, because the schedule decides how much work you can lose between copies.</p>
+            <ul>
+              <li><strong>Daily</strong> for a store, a booking site, or any site that takes orders, enquiries, or new content every day. Losing a day of orders is bad; losing a week of them is far worse.</li>
+              <li><strong>Weekly</strong> for a brochure site that changes every week or two, such as a services site with a blog that is updated regularly.</li>
+              <li><strong>Monthly</strong> for a mostly static site with a few pages that rarely changes, and always before every update, even if the monthly copy was taken yesterday.</li>
+            </ul>
+            <p>Ask yourself one question to check the schedule: if the site disappeared today, how much work would I have to redo? If the answer is more than a few hours, back up more often. If the site takes online orders, daily backups are the floor, not the goal.</p>
+
+            <h2>Step 5: Back up before you change anything</h2>
+            <p>Make a fresh backup before any of these: a theme update, a plugin update, a platform or WordPress version update, a redesign, a migration to a new host, or any change to forms, checkout, or booking. Most website breakages happen during a change, not at random, and a copy taken five minutes before the change is the difference between undoing it in minutes and rebuilding it over days.</p>
+            <p>This is the step that saves sites most often, and it is also the step owners skip most often, because updates feel routine. Treat it as a rule with no exceptions: no backup, no update. If your backup plugin runs on a schedule, run a manual copy before the change as well, so you have a copy from the exact moment before you touched anything, and label it with the date and what you were about to change.</p>
+
+            <h2>Step 6: Test a restore, or the backup is only a guess</h2>
+            <p>The part most owners skip is testing the restore. A backup file can be incomplete, corrupt, or missing the database, and you will not know until the day you need it. Test once after you set up backups, and test again after you change hosts, change backup tools, or redesign the site.</p>
+            <p>Testing does not mean taking your live site down. Ask your host or developer to restore a backup to a test location, such as a staging copy or a subdomain, and confirm the site actually works there: pages load, photos appear, forms submit, and no content is missing. Check the most recent blog post and the most recent order or enquiry, because those are the items most likely to be missing from a stale or partial copy.</p>
+            <p>Write down where backups live, how far back they go, and who knows how to restore one. If you are the only person who knows, that knowledge leaves with you on holiday, so share it with at least one other trusted person or with your maintenance provider. A backup that only one person can restore is a backup that fails on the one week that person is away.</p>
+
+            <h2>Other things to save besides the website</h2>
+            <p>The site is not the only part of your online presence. Keep these in a safe place as well, because a restored website is no help without them:</p>
+            <ul>
+              <li>Your domain registrar login, and the date the domain renews.</li>
+              <li>A copy of your DNS records, or a note of which service manages them.</li>
+              <li>Your hosting login and the name of the hosting plan.</li>
+              <li>Your business email settings, and any email forwarding rules.</li>
+              <li>A list of who has access to each account, so access can be removed for one person without disrupting everyone else.</li>
+              <li>Your logo files, brand colours, and any original photos, kept outside the website as well as on it.</li>
+            </ul>
+            <p>Our guide to <a href="domain-name-vs-web-hosting-canada.html">domain names vs web hosting in Canada</a> explains which of these pieces lives where, and why losing track of the domain is often worse than losing the website itself.</p>
+
+            <h2>Backups and Canadian privacy rules</h2>
+            <p>If your website collects personal information, such as names, email addresses, phone numbers, or payment details through a form, a booking system, or a store, your backups contain that information too, and they deserve the same care as the live site. Under Canada's federal privacy law, PIPEDA, businesses must protect personal information with safeguards appropriate to its sensitivity, and that includes copies held in backups and in cloud storage. Some provinces have their own privacy laws and breach rules, and Quebec's Law 25 has its own requirements, so the exact obligations depend on where you operate and whose information was involved.</p>
+            <p>Three practical points cover most of it. First, keep backups in a location you can name: if a customer or a regulator asks where their information is stored, "in a cloud account I control, in Canada" is a far better answer than "somewhere my host handles." Some businesses prefer, or are expected by their clients, to keep copies of customer data in Canada, and storage services with Canadian regions make that possible. Second, encrypt backup copies and control who can open them, because a backup is a complete copy of your customer data sitting in a file. Third, reduce what you collect: if your contact form does not need a date of birth, do not ask for it, and delete old enquiry records under a simple retention rule. Less stored personal information means less to protect, less to lose, and a smaller incident if something goes wrong.</p>
+            <p>A backup is also part of your answer to a security incident. Our guide to <a href="how-to-protect-your-website-from-hackers.html">protecting your website from hackers</a> explains what to do if your site is compromised, including how a clean backup turns a hack into a restore rather than a rebuild. If personal information may have been accessed, get privacy advice promptly about reporting and notification, rather than waiting.</p>
+
+            <h2>What to do when you actually need to restore</h2>
+            <p>If the day comes, work through these steps in order, and resist the urge to start deleting things before you understand what happened.</p>
+            <ul>
+              <li><strong>Do not overwrite your backups.</strong> Make a copy of the current, broken site first, even if it is damaged, because it may hold the only record of what went wrong, and a restore that goes badly can destroy the evidence you need.</li>
+              <li><strong>Pick the right copy.</strong> Choose the most recent backup from before the problem started, not simply the most recent backup. If a hack went unnoticed for two weeks, the newest copy may already contain the hack, and you need an older one.</li>
+              <li><strong>Restore to a test location first if you can.</strong> Confirm the restored copy works before pointing visitors at it. Check pages, forms, checkout, and the newest content.</li>
+              <li><strong>Change the passwords.</strong> Website admin, hosting, database if you have separate credentials, domain registrar, and business email, and turn on two-factor authentication anywhere it is missing.</li>
+              <li><strong>Find and close the entry point.</strong> Restore from a clean backup or have the malware properly removed, and fix the outdated plugin, compromised account, or weak password that let the problem in. Restoring without closing the gap usually means the site breaks again within days.</li>
+              <li><strong>Check for hidden damage.</strong> Look for new admin users, unfamiliar files, changed redirects, and spam links on pages that look normal at first glance. Check Google Search Console for security warnings.</li>
+            </ul>
+            <p>If the problem involved customer payment data, contact your payment provider immediately as well, because they will have their own required steps. If you are unsure at any step, getting professional help early is cheaper than a second cleanup.</p>
+
+            <h2>Common backup mistakes to avoid</h2>
+            <p><strong>Trusting the host and never checking.</strong> Host backups are a useful layer, but plans change, retention windows shrink, and some hosts charge a fee to restore. Ask the five questions in Step 1 every year, and keep your own copy regardless.</p>
+            <p><strong>Backing up only the files.</strong> Without the database, you have a design with no content. Always confirm both parts are saved as one matched set.</p>
+            <p><strong>Storing the only copy on the same server.</strong> A copy on the web server protects against an editing mistake, but not against the server failing, the account being suspended, or an attacker reaching the server. At least one copy must live elsewhere.</p>
+            <p><strong>Never testing a restore.</strong> A backup you have never restored is an assumption. Test it once, and test it again after any big change.</p>
+            <p><strong>Letting the backup depend on one person.</strong> If only your developer knows where the copies live and how to restore one, the plan fails the week they are unavailable. Write it down and share it.</p>
+            <p><strong>Forgetting the domain and email.</strong> The website is one piece. Losing control of the domain or the business email can take a business offline more completely than a broken page.</p>
+
+            <h2>A starter checklist you can finish this week</h2>
+            <p>If the full guide feels like a lot, start with the highest-impact work in one focused session:</p>
+            <ul>
+              <li><strong>Ask your host the five questions</strong> and write down what they actually back up, how far back it goes, and what a restore costs.</li>
+              <li><strong>Set up your own copy</strong> with a backup plugin or a control panel download, and send it to cloud storage you control.</li>
+              <li><strong>Confirm the copy has both parts:</strong> files and database, taken at the same time.</li>
+              <li><strong>Pick a schedule</strong> based on how often your site changes, and put the monthly check on your calendar.</li>
+              <li><strong>Test one restore</strong> to a staging copy and confirm the site works there.</li>
+              <li><strong>Write down where backups live,</strong> who can restore one, and where your domain and email logins are kept.</li>
+              <li><strong>Make a backup before your next update,</strong> even if it is a small one, and label it with the date.</li>
+            </ul>
+            <p>That is a realistic afternoon of work, and it covers the foundation every later maintenance habit depends on. Our guide to <a href="website-maintenance-cost-canada.html">website maintenance costs in Canada</a> explains what a regular maintenance routine typically includes, including backups, and what it tends to cost if you would rather hand the routine to someone else.</p>
+
+            <h2>How Webloped fits in</h2>
+            <p>We are a web design and AI automation company based in Cambridge, Ontario. Every site we build starts with the backup foundation in this guide: automatic backups arranged from day one, a copy stored away from the server, a tested restore, and a written record of where everything lives and who can restore it, so the safety net is in place before the site ever goes live. Our <a href="../services.html">services page</a> outlines what we do, and our <a href="../pricing.html">pricing page</a> explains how projects are structured in CAD. If you would like a straight read on whether your current site is properly backed up, <a href="../contact.html">send us a message</a> or email <a href="mailto:contact@webloped.ca">contact@webloped.ca</a>. We will tell you plainly what to fix first, whether or not you hire us to do it.</p>
+
+            <h2>Frequently asked questions</h2>
+            <h3>How often should I back up my website?</h3>
+            <p>Match the schedule to how often the site changes. Daily for a store, a booking site, or any site that takes orders or enquiries every day; weekly for a brochure site that changes every week or two; monthly at minimum for a mostly static site. Always make a fresh backup before any update, theme change, redesign, or migration, even if the scheduled copy was taken yesterday.</p>
+            <h3>Does my web host back up my website automatically?</h3>
+            <p>Many hosts do, but the details vary widely. Some include automatic backups in the plan, others sell them as an add-on, and some keep only a few days of copies or charge a fee to restore. Ask your host how often they back up, how far back copies go, whether you can restore one yourself, and whether the copies are stored on the same server as your site. Treat a host backup as one copy, not the whole plan, and keep a copy you control as well.</p>
+            <h3>How do I back up a WordPress website?</h3>
+            <p>The easiest way is a backup plugin that saves your files and database on a schedule and sends the copy to a cloud storage account you control. Check that the plugin is recently updated, has good reviews, and backs up both files and the database. You can also download a copy from your hosting control panel, or have a developer export the files with SFTP and the database through phpMyAdmin. Whichever method you use, test a restore once to confirm the copy actually works.</p>
+            <h3>Do I need to back up my website if I use Wix, Squarespace, or Shopify?</h3>
+            <p>Yes, in a different way. These platforms run the servers and handle server-level problems, so you do not back up a server. What you should do is export what you can, such as your product list, blog posts, customer lists, and photos, and keep your own copies on your computer. Check the platform's help pages for version history and export options, because the rules change, and a platform backup does not help if your account itself is closed or your content is accidentally deleted.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+    <section class="cta-band on-dark" aria-labelledby="cta-title">
+      <div class="wrap cta-inner">
+        <p class="eyebrow">Ready when you are</p>
+        <h2 id="cta-title">Let's build your <span class="grad-text">best salesperson.</span></h2>
+        <p class="cta-sub">Tell us about your project - we'll reply with next steps and a fixed quote in CAD.</p>
+        <a class="btn btn-primary btn-lg" href="../contact.html">Get a project quote <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer on-dark">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../assets/img/logo-w.png" alt="" width="44" height="44">
+          <p>Web design &amp; AI automation.<br>Cambridge, Ontario, Canada.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../services.html">Services</a></li>
+            <li><a href="../pricing.html">Pricing</a></li>
+            <li><a href="index.html" aria-current="page">Blog</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <a href="mailto:contact@webloped.ca">contact@webloped.ca</a>
+          <a href="tel:+16476947001">+1 (647) 694-7001</a>
+          <a href="https://calendly.com/webloped/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 Webloped. All rights reserved.</span>
+        <span>Design preview - not the live site.</span>
+      </div>
+      <p class="footer-word" aria-hidden="true">Webloped</p>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
