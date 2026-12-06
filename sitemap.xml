@@ -28,12 +28,18 @@
   <url>
     <loc>https://webloped.ca/blog/</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://webloped.ca/blog/seo-vs-google-ads-for-small-business.html</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://webloped.ca/blog/can-you-rank-on-google-without-a-website.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
