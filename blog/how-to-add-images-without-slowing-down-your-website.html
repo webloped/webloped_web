@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>How to add images to your website without slowing it down: a practical guide for Canadian small businesses | Webloped Blog</title>
+  <meta name="description" content="How to add images to your website without slowing it down: resize, compress, and serve photos the right way, with file size targets, WebP, lazy loading, and alt text. A practical guide for Canadian small businesses.">
+  <link rel="canonical" href="https://webloped.ca/blog/how-to-add-images-without-slowing-down-your-website.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Webloped">
+  <meta property="og:title" content="How to add images to your website without slowing it down">
+  <meta property="og:description" content="Photos are usually the heaviest thing on a small business website. Here is how to add images without slowing your site down: sizing, formats, compression, lazy loading, and alt text.">
+  <meta property="og:url" content="https://webloped.ca/blog/how-to-add-images-without-slowing-down-your-website.html">
+  <meta property="og:image" content="https://webloped.ca/assets/img/og-card.jpg">
+  <link rel="icon" href="../assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"How to add images to your website without slowing it down","description":"How to add images to your website without slowing it down: resize, compress, and serve photos the right way, with file size targets, WebP, lazy loading, and alt text. A practical guide for Canadian small businesses.","datePublished":"2026-12-07","author":{"@type":"Organization","name":"Webloped","url":"https://webloped.ca"},"publisher":{"@type":"Organization","name":"Webloped","url":"https://webloped.ca"},"mainEntityOfPage":"https://webloped.ca/blog/how-to-add-images-without-slowing-down-your-website.html"}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header on-dark">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Webloped - home">
+        <img src="../assets/img/logo-w.png" alt="" width="40" height="40">
+        <span class="brand-name">Webloped</span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../services.html">Services</a></li>
+          <li><a href="../pricing.html">Pricing</a></li>
+          <li><a href="index.html" aria-current="page">Blog</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary header-cta" href="../contact.html">Get a project quote</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+          <path d="M1 1h20M1 8h20M1 15h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <section class="page-hero on-dark" aria-labelledby="post-title">
+        <div class="wrap">
+          <nav class="case-crumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html" aria-current="page">Blog</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Images without slowing your site</span>
+          </nav>
+          <div class="section-head">
+            <p class="eyebrow">Webloped blog · 20 min read</p>
+            <h1 id="post-title">How to add images to your website without slowing it down</h1>
+            <p class="section-lede">Photos are usually the heaviest thing on a small business website, and the most common reason a page loads slowly. The fix is a short routine you run on every image before it goes up: resize it, compress it, pick the right format, and let the browser load it sensibly.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section" aria-label="Article">
+        <div class="wrap">
+          <div class="prose">
+            <p>A photo straight from a modern phone is several thousand pixels wide and often 3 to 6 MB in size. A typical content column on a website is under 1,000 pixels wide. Put the phone photo on the page as it is, and every visitor downloads all of those pixels, then their browser shrinks the picture back down to fit the space. The visitor sees the same image, but they waited several seconds longer for it, and on a phone on mobile data that wait is real.</p>
+            <p>This is the single most common speed problem on small business websites. It is also the easiest to fix, and it does not need a developer. If your pages feel slow, start here before you touch anything else. Our guide to <a href="how-to-make-your-website-load-faster.html">making your website load faster</a> covers the wider picture, including scripts, fonts, and hosting. This guide goes deep on images, which is where most of the gain usually is.</p>
+
+            <h2>The short answer</h2>
+            <p><strong>To add images to your website without slowing it down, resize each image to the size it will actually be shown at, compress it, save it as WebP, and lazy-load everything below the fold.</strong> That is the whole routine, and it takes about two minutes per image once you know the steps.</p>
+            <p><strong>Resize first, because it does the most.</strong> Export each image at about twice the widest size it will appear on your site. The doubling keeps it sharp on high-density phone screens without carrying pixels nobody can see. A photo shown at 800 pixels wide should be exported at about 1,600 pixels wide, not 4,000.</p>
+            <p><strong>Compress second, because it is free speed.</strong> Most photos can lose half their file size before anyone notices a difference. A free tool like Squoosh or TinyPNG does this in a browser tab, with a side-by-side comparison so you can see exactly what you are giving up.</p>
+            <p><strong>Use WebP as your default format.</strong> It makes noticeably smaller files than JPEG at the same visible quality, and it works in every current browser. Keep JPEG as a fallback only if your site builder cannot produce WebP.</p>
+            <p><strong>Lazy-load images below the fold, and never lazy-load the hero.</strong> One attribute, <code>loading="lazy"</code>, tells the browser to wait until the visitor is about to scroll to an image. The main image at the top of the page is the exception: delaying it makes the page feel slower, not faster.</p>
+
+            <h2>Why images slow a site down so much</h2>
+            <p>A webpage is a list of files the visitor's browser has to download: the page itself, the stylesheet, the fonts, the scripts, and every image. On most small business sites, the images are the biggest files by far, and there are usually several of them. A homepage with a hero photo, three service photos, and a team photo can easily carry 10 to 20 MB of images if none of them were prepared for the web. On a fast office connection that is a second or two. On a phone on a weak signal, in a basement, a parking lot, or a rural area, it can be ten seconds or more, and many visitors leave before the page finishes.</p>
+            <p>Google measures this. Its Largest Contentful Paint metric tracks how long the biggest thing on the first screen, usually the hero image, takes to appear. Google counts 2.5 seconds or less as good. A heavy hero image is one of the most common reasons a page misses that target. A slow page also loses customers directly: people judge a business by its website, and a site that stutters feels careless, even if the work behind it is excellent. Our guide to <a href="what-are-core-web-vitals.html">Core Web Vitals</a> explains the three measurements Google uses, in plain English.</p>
+            <p>The good news is that image speed is almost entirely a matter of preparation. The images themselves are not the problem. The problem is uploading them unprepared, which is what most site owners do, because nobody told them there was a step between the camera and the page.</p>
+
+            <h2>File size targets to aim for</h2>
+            <p>Targets make this concrete. Before you upload an image, check its file size, and compare it against these rough guides. They are not hard rules, but if an image is far over its target, it is worth fixing before it goes live.</p>
+            <ul>
+              <li><strong>Hero or banner image:</strong> under 200 KB. This is the first thing visitors see, and it is measured directly by Google. A hero over 500 KB is almost always fixable by resizing and compressing.</li>
+              <li><strong>Content photos inside the page:</strong> under 100 KB each. A photo in a blog post, a service page, or a gallery does not need to be huge.</li>
+              <li><strong>Thumbnails, team photos, and small icons:</strong> under 30 KB each. These are small on screen, so they should be small files.</li>
+              <li><strong>Whole page:</strong> aim for all images on the homepage combined to stay under about 1 MB. If the total is several megabytes, the page will feel slow on mobile data no matter how good the hosting is.</li>
+            </ul>
+            <p>On a Mac, right-click a file and choose Get Info to see its size. On Windows, right-click and choose Properties. If you check nothing else, check the hero image. One oversized hero can matter more than ten well-prepared small photos.</p>
+
+            <h2>Step 1: resize to the size it will be shown at</h2>
+            <p>This is the step that does the most, and it is the step most people skip. A 12-megapixel phone photo shown in an 800-pixel slot carries more than six times the pixels a sharp screen can use there. Resizing it is the one change every visitor feels.</p>
+            <p>First, find out how wide the image will actually appear. The simplest way is to open your live site, right-click the image, and choose Inspect. The element panel shows the rendered size. If that is too technical, use a rough rule: a full-width banner needs 1,600 to 1,920 pixels wide, a photo inside a blog post or a two-column layout needs about 800 to 1,200, and a thumbnail or team photo needs about 400 to 600.</p>
+            <p>Then export the image at about twice that width. The doubling matters because many phones and laptops have high-density screens that pack two physical pixels into each displayed pixel, so an image exported at exactly the display size can look soft on those screens. Twice the size keeps it crisp, and it is still far smaller than the original.</p>
+            <p>Do the resize in your photo app or in a free browser tool, not by uploading the original and letting the page shrink it with CSS. A large image in a small box still downloads in full. The browser just hides the extra pixels, and the visitor paid for all of them.</p>
+            <p>Most site builders help here. WordPress, Wix, Squarespace, and Shopify all create smaller versions of an uploaded image automatically, and serve the smaller one when it fits. That helps, but it does not replace resizing, because the original file is still stored, and some themes and galleries still serve the full-size version. Resize before you upload, and the automatic versions start from a file that is already reasonable.</p>
+
+            <h2>Step 2: choose the right format</h2>
+            <p>The format decides how efficiently the image is stored, and the wrong format can double a file for no visible benefit.</p>
+            <p><strong>WebP is the practical default for photos.</strong> It typically produces files 25 to 35 percent smaller than an equivalent JPEG at the same visible quality, it supports transparency, and it works in every current browser. If your tools can export WebP, use it for photos, and use it for graphics with flat colour too.</p>
+            <p><strong>AVIF is smaller still, especially for photos with smooth gradients.</strong> It usually beats WebP by a further margin, but it takes longer to encode, and older browsers may not support it. If your site builder or image tool can serve AVIF with a WebP fallback, take it. If it cannot, WebP alone is a fine choice, and chasing AVIF is not worth the extra workflow.</p>
+            <p><strong>JPEG is the old standard for photos.</strong> It works everywhere and is still a reasonable choice when WebP is not available. If your site builder cannot produce WebP, a well-compressed JPEG at the right size is far better than a WebP you never get around to using.</p>
+            <p><strong>PNG is for logos and sharp graphics, not photos.</strong> It is lossless, which suits screenshots, logos, and images that need transparency. For a photograph it produces files far larger than JPEG or WebP for no visible benefit. The most common mistake we see is a photo saved as a PNG because the export dialog defaulted to it. If a photo is a PNG, convert it.</p>
+            <p><strong>SVG is for icons and simple illustrations.</strong> It is a vector format, so it stays sharp at any size and is usually tiny. Use it for logos, icons, and simple line art, and never for photographs.</p>
+            <p>One more detail: save photos in the sRGB colour space. Other colour spaces can look dull or washed out in browsers. Most photo apps export in sRGB by default, but if your images look different on the website than they do in your photo app, the colour space is the first thing to check.</p>
+
+            <h2>Step 3: compress, but not too much</h2>
+            <p>Compression trades a little detail for a much smaller file, and the trade is almost always worth making. For photos, start at a quality setting of 75 to 80 on a scale of 0 to 100. Most people cannot see a difference from 100, and the file is far smaller. If the image has a lot of fine detail, like a landscape or a crowd, stay nearer 80. If it is a simple product shot on a plain background, 70 can be fine.</p>
+            <p>Free tools make this easy. Squoosh, made by Google, runs in a browser tab, lets you resize, convert to WebP or AVIF, and compare the before and after side by side with a slider. TinyPNG does the same job with a drag-and-drop upload and handles JPEG, PNG, and WebP. Both are free for the occasional image a small business needs. If you have many images, the paid versions and desktop tools like ImageOptim on Mac do the same work in bulk.</p>
+            <p>Watch out for one trap: do not compress the same file twice. Each round of compression throws away more detail, and a file compressed twice at 80 looks worse than a file compressed once at 70. Always compress from the original, and keep the original somewhere safe in case you need a bigger version later.</p>
+
+            <h2>Step 4: lazy-load everything below the fold</h2>
+            <p>Lazy loading tells the browser to skip downloading an image until the visitor is about to scroll to it. On a long page with a gallery or many photos, this saves a lot of bandwidth and makes the first screen appear much sooner.</p>
+            <p>In HTML, it is one attribute:</p>
+            <pre><code>&lt;img src="team-photo.webp" width="600" height="400" loading="lazy" alt="Our team outside the workshop in Cambridge"&gt;</code></pre>
+            <p>Use it on gallery photos, blog images, footer images, and anything far down the page. Most site builders do this automatically now: WordPress adds it to images in the block editor, and Wix, Squarespace, and Shopify lazy-load by default. If your site is older or hand-built, check whether it is happening, because it is a one-line change with a real payoff.</p>
+            <p><strong>Do not lazy-load the hero image.</strong> It is the first thing people see, and delaying it delays the exact moment Google measures. If your hero has <code>loading="lazy"</code> on it, remove it. Some sites also add <code>fetchpriority="high"</code> to the hero image, which tells the browser to load it first, and that is worth doing if your builder supports it.</p>
+            <p>While you are looking at the image tag, add the <code>width</code> and <code>height</code> attributes, set to the image's real proportions. Without them, the browser does not know how much room to leave until the file arrives, so the text below jumps down the page as each picture loads. Google measures that jump as Cumulative Layout Shift, another Core Web Vital, and it is the reason people tap the wrong link on a page that is still loading. With the attributes in place, the browser reserves the space in advance, even when your stylesheet makes the image responsive, as long as it also sets <code>height: auto</code>, which most themes already do.</p>
+
+            <h2>Step 5: serve different sizes to different screens</h2>
+            <p>A phone and a large desktop monitor do not need the same file. Responsive images let you provide several versions, and the browser picks the one that fits the visitor's screen. In HTML this is the <code>srcset</code> attribute, which lists the same image at several widths, and the <code>sizes</code> attribute, which tells the browser how wide the image will be shown at each screen size.</p>
+            <pre><code>&lt;img src="storefront-800.webp"
+     srcset="storefront-400.webp 400w, storefront-800.webp 800w, storefront-1600.webp 1600w"
+     sizes="(max-width: 600px) 100vw, 800px"
+     width="800" height="533"
+     alt="Storefront of our shop on a sunny morning"&gt;</code></pre>
+            <p>You do not need to write this by hand on most platforms. WordPress creates the different sizes automatically when you upload an image, and writes the <code>srcset</code> for you. Wix, Squarespace, and Shopify do the same. What you do need to check is that the feature is actually working: open your site on a phone, and check in your browser's developer tools whether the phone is downloading the small version or the full-size one. If it is downloading the full-size file, the theme or the gallery may be bypassing the responsive images, and that is worth fixing, because a phone on mobile data is exactly the visitor who benefits most.</p>
+            <p>For different formats as well as different sizes, the <code>&lt;picture&gt;</code> element lets you offer AVIF first, then WebP, then JPEG as the fallback, and the browser takes the first format it supports. Again, most builders handle this for you, but if your site is hand-built, it is a small change with a real saving.</p>
+
+            <h2>Step 6: name files and write alt text properly</h2>
+            <p>Image SEO is a smaller gain than speed, but it costs nothing, and it helps in two ways: search engines understand the image, and screen readers can describe it to visitors who cannot see it.</p>
+            <p><strong>Give the file a descriptive name before you upload it.</strong> A file called <code>IMG_4821.jpg</code> tells Google nothing. A file called <code>custom-kitchen-renovation-cambridge.jpg</code> tells Google what the image shows, and it can help the image appear in Google Image Search, which is a real source of traffic that many small businesses ignore. Use hyphens between words, keep it short, and describe the image, not your business.</p>
+            <p><strong>Write alt text that describes the image's purpose on that page.</strong> Alt text is the written description inside the <code>alt</code> attribute of an image tag. Screen readers read it aloud, browsers show it when an image fails to load, and search engines use it to understand what the image shows. A good rule is to describe the subject, one key detail, and the context, in under 125 characters, and to include your target keyword only if it genuinely belongs in the description.</p>
+            <p>Good alt text: <code>alt="Plumber installing a new water heater in a Toronto basement"</code>. Bad alt text: <code>alt="plumber Toronto plumbing services cheap plumber best plumber"</code>, which is keyword stuffing, and <code>alt="IMG_4821"</code>, which is just the file name. If the image is purely decorative, a background texture or a divider, give it an empty alt attribute, <code>alt=""</code>, so a screen reader skips it. That is different from leaving the attribute out entirely, which makes some screen readers announce the file name instead.</p>
+            <p>In Canada, alt text also matters for accessibility. Ontario's AODA requires larger organizations to make their websites accessible, and even where the law does not apply to a small business, accessible images are simply good practice: a meaningful share of your visitors use a screen reader, and many more browse with images blocked or on a slow connection where the alt text is what they see. Our guide to <a href="does-my-website-need-to-be-aoda-compliant.html">whether your website needs to be AODA compliant</a> explains where the requirement applies.</p>
+
+            <h2>Step 7: test the page and fix what the report flags</h2>
+            <p>After you have prepared the images, test the page. Google's free PageSpeed Insights tool gives you a score and a list of specific problems, including images that are oversized, images in an outdated format, and images that could be lazy-loaded. Run it on your homepage and your most visited service page, on both mobile and desktop. The mobile score is the one that matters most, because most of your visitors are on phones.</p>
+            <p>Work through the image items first, because they are usually the biggest and the easiest. Then re-run the test. A homepage that went from a mobile score in the 40s to the 70s or 80s after image work is a common result, and it is the kind of improvement that shows up in both the numbers and the feel of the site.</p>
+            <p>Keep a simple routine for new images. Every time someone adds a photo to the site, they resize it, compress it, name it properly, and write the alt text, before it is uploaded. A two-minute routine per image is far cheaper than a day of fixing a site full of 5 MB photos six months later. If several people add images, write the routine down somewhere they will see it, like a short note in your shared drive, and make it part of how the site is updated.</p>
+
+            <h2>Common mistakes to avoid</h2>
+            <p><strong>Uploading straight from the camera roll.</strong> This is the root cause of most slow image problems. The photo app on your phone saves the full-resolution original, and the website serves it as it is. Always resize and compress first.</p>
+            <p><strong>Using a PNG for a photograph.</strong> PNG is lossless and wonderful for logos and screenshots. For a photo it is usually several times larger than a WebP or JPEG of the same picture. If your file sizes look wrong, check the format first.</p>
+            <p><strong>Lazy-loading the hero image.</strong> It feels like a sensible thing to do, because the hero is the biggest file, but it delays the exact thing the visitor came to see, and it hurts the metric Google measures most. Load the hero eagerly, and lazy-load everything else.</p>
+            <p><strong>Forgetting width and height.</strong> Without them, the page jumps as images load, visitors tap the wrong thing, and Google counts the layout shift against you. It is a one-line fix, and it belongs on every image.</p>
+            <p><strong>Using stock photos when a real photo would do.</strong> This is not a speed problem, it is a trust problem, but it belongs here because the same upload usually causes both. A real photo of your team, your shop, or your finished work is worth more than a polished stock image, and customers can tell the difference. A real photo that has been resized and compressed will load just as fast as a stock photo that has not.</p>
+            <p><strong>Adding a slideshow or a background video to fix a boring page.</strong> A full-screen video background is often the heaviest thing on a site, far heavier than any photo, and it usually makes the page slower for no extra business. If you want movement, a single well-chosen hero image with a short caption will do the job, and it will load in a fraction of the time.</p>
+
+            <h2>Canadian notes</h2>
+            <p>A few points that are specific to doing this in Canada. First, mobile data is the norm for a large share of your visitors, and data is not cheap here. A visitor on a Canadian mobile plan is more likely to be watching their data use than a visitor on an unlimited plan elsewhere, and a page that downloads 15 MB of unprepared images is a page they may not finish loading. Keeping images small is a kindness to your visitors as well as a speed win.</p>
+            <p>Second, rural and northern internet speeds are slower than city speeds, and a business that serves customers outside the big cities should test its site on a slow connection, not just on office wifi. PageSpeed Insights has a mobile test that simulates a slower connection, and it is a fairer test than loading the site on your own phone at the office.</p>
+            <p>Third, if you sell to customers in Quebec, remember that your alt text and file names should be in the language of the page they are on. A French page with English alt text is a small inconsistency, but it is the kind of thing a French-speaking visitor using a screen reader will notice. Our guide to <a href="does-my-website-need-to-be-in-french-in-canada.html">whether your website needs to be in French in Canada</a> explains where the legal requirement applies.</p>
+            <p>Fourth, image licensing. If you use stock photos, check the licence, and keep a note of where each image came from. Free sites like Unsplash and Pexels are generous, but their licences still have conditions, and a photo downloaded from a search engine is not automatically free to use. If you use photos of customers, staff, or a job site, get permission first, and keep a record of it. A fast site is no help if it has to come down over a photo you did not have the right to use.</p>
+
+            <h2>How Webloped fits in</h2>
+            <p>We are a web design and AI automation company based in Cambridge, Ontario. We build fast websites for Canadian small businesses, and image preparation is part of every build we do: every photo is resized, compressed, served in a modern format, and given proper alt text before the site goes live, because a site that loads slowly does not convert, no matter how good it looks. Our <a href="../services.html">services page</a> outlines what we do, and our <a href="../pricing.html">pricing page</a> explains how projects are structured, in CAD, with fixed quotes. If your site feels slow and you would like us to look at it, <a href="../contact.html">send us a message</a> with your website address, and we will tell you what is actually slowing it down. You can also reach us by email at <a href="mailto:contact@webloped.ca">contact@webloped.ca</a>.</p>
+
+            <h2>Frequently asked questions</h2>
+            <h3>What is the best image size for a website?</h3>
+            <p>There is no single best size, because it depends on where the image appears. A practical rule is to export at about twice the widest size the image will be shown at: 1,600 to 1,920 pixels wide for a full-width banner, 800 to 1,200 for a photo inside a page, and 400 to 600 for a thumbnail or team photo. The doubling keeps the image sharp on high-density phone screens without carrying pixels nobody can see.</p>
+            <h3>What image format is best for websites?</h3>
+            <p>WebP is the best default for most small business websites. It makes files 25 to 35 percent smaller than JPEG at the same visible quality, and it works in every current browser. AVIF is smaller still, but takes longer to encode and is not supported everywhere yet. Use PNG only for logos and graphics that need transparency, and SVG only for icons and simple illustrations.</p>
+            <h3>Does compressing images hurt quality?</h3>
+            <p>Not noticeably, if you do it once and at the right setting. A photo compressed to a quality of 75 to 80 usually looks the same as the original on a screen, and the file is far smaller. The damage comes from compressing the same file twice, or from compressing to a very low setting like 40 or 50. Always compress from the original file, and compare the result side by side before you upload it.</p>
+            <h3>Should I lazy-load all images on my website?</h3>
+            <p>No. Lazy-load every image below the fold, and never lazy-load the hero image at the top of the page. The hero is the first thing visitors see, and delaying it makes the page feel slower and hurts the Largest Contentful Paint score Google measures. Load the hero eagerly, add width and height attributes to every image, and lazy-load the rest.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+    <section class="cta-band on-dark" aria-labelledby="cta-title">
+      <div class="wrap cta-inner">
+        <p class="eyebrow">Ready when you are</p>
+        <h2 id="cta-title">Want a website that loads fast? <span class="grad-text">We can build it for you.</span></h2>
+        <p class="cta-sub">Tell us about your project - we'll reply with next steps and a fixed quote in CAD.</p>
+        <a class="btn btn-primary btn-lg" href="../contact.html">Get a project quote <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer on-dark">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../assets/img/logo-w.png" alt="" width="44" height="44">
+          <p>Web design &amp; AI automation.<br>Cambridge, Ontario, Canada.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../services.html">Services</a></li>
+            <li><a href="../pricing.html">Pricing</a></li>
+            <li><a href="index.html" aria-current="page">Blog</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <a href="mailto:contact@webloped.ca">contact@webloped.ca</a>
+          <a href="tel:+16476947001">+1 (647) 694-7001</a>
+          <a href="https://calendly.com/webloped/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 Webloped. All rights reserved.</span>
+        <span>Design preview - not the live site.</span>
+      </div>
+      <p class="footer-word" aria-hidden="true">Webloped</p>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
