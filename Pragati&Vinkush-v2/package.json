@@ -1,0 +1,12 @@
+{
+  "name": "pragati-vinkush-invite",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "description": "Pragati and Vinkush wedding invite 2.0 - swipe story in the V5 scroll-film design",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
