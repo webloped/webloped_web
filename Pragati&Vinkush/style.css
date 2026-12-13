@@ -100,12 +100,19 @@ body.filming .invite, body.static .invite { opacity: 1; }
 .invite { position: relative; z-index: 1; max-width: var(--column); margin: 0 auto; }
 .scene {
   position: relative;
-  min-height: 100svh;
+  /* stable large-viewport height: does not resize when mobile browser
+     chrome shows/hides, so scenes never shift while scrolling */
+  min-height: 100vh;
   overflow: hidden;
   display: flex; flex-direction: column; align-items: center;
 }
-/* filming mode: one pinned stage, scenes stacked like film frames */
-body.filming #stagePin { height: 100svh; }
+/* filming mode: one pinned stage, scenes stacked like film frames.
+   Plain vh (= large viewport) on purpose: it never changes while mobile
+   browser chrome shows/hides, so the stage cannot shift or resize during
+   scroll. It is the tallest viewport size, so it fills the screen fully
+   when the chrome hides (no maroon strip) and simply tucks behind the
+   chrome while it is shown. svh left a strip; dvh resized mid-scroll. */
+body.filming #stagePin { height: 100vh; }
 body.filming .invite { height: 100%; }
 body.filming .scene {
   position: absolute; inset: 0; min-height: 0; height: 100%;
@@ -117,7 +124,7 @@ body.filming .scene {
   text-align: center;
   padding: 50px 22px 12px;
 }
-body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
+body.static .scene-inner { padding: 66px 22px 60px; min-height: 100vh; }
 
 /* ---------- scenery background + scrim ---------- */
 .bgimg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
@@ -127,7 +134,7 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 }
 .scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .scrim-soft { background: linear-gradient(180deg, rgba(90, 25, 40, .46) 0%, rgba(90, 25, 40, .16) 24%, transparent 40%, transparent 52%, rgba(70, 18, 30, .72) 100%); }
-.scrim-light { background: linear-gradient(180deg, rgba(255, 190, 60, .16) 0%, transparent 32%, transparent 52%, rgba(120, 60, 0, .40) 100%); }
+.scrim-light { background: radial-gradient(ellipse 92% 30% at 50% 15%, rgba(255, 248, 225, .52), transparent 72%), linear-gradient(180deg, rgba(255, 190, 60, .16) 0%, transparent 32%, transparent 52%, rgba(120, 60, 0, .40) 100%); }
 .scrim-dark { background: radial-gradient(ellipse 96% 36% at 50% 15%, rgba(10, 4, 20, .68), transparent 72%), radial-gradient(ellipse at 50% 42%, transparent 40%, rgba(8, 3, 18, .55) 100%), linear-gradient(180deg, rgba(10, 4, 20, .38), transparent 32%, rgba(10, 4, 20, .55)); }
 .scrim-warm { background: linear-gradient(180deg, rgba(46, 6, 16, .34) 0%, transparent 32%, transparent 58%, rgba(46, 6, 16, .50) 100%); }
 .scrim-finale { background: linear-gradient(180deg, rgba(58, 8, 20, .58) 0%, rgba(58, 8, 20, .42) 55%, rgba(58, 8, 20, .62) 100%); }
@@ -180,7 +187,7 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
   font-size: 16.5px; line-height: 1.5; text-align: center;
   color: #8a5a1e; margin: 0 0 12px;
 }
-.scene-haldi .script-kicker { text-shadow: 0 1px 12px rgba(255, 240, 200, .9); }
+.scene-haldi .script-kicker { color: #7a2e0e; text-shadow: 0 1px 2px rgba(255, 248, 225, .95), 0 0 10px rgba(255, 244, 214, .95), 0 0 24px rgba(255, 240, 200, .9), 0 2px 14px rgba(120, 60, 0, .35); }
 .scene-haldi .scene-title { text-shadow: 0 1px 14px rgba(255, 240, 200, .85); }
 .scene-sangeet .script-kicker.light { text-shadow: 0 2px 16px rgba(12, 2, 16, .95), 0 0 10px rgba(12, 2, 16, .9), 0 1px 3px rgba(12, 2, 16, .9); }
 .scene-sangeet .scene-title.light { text-shadow: 0 2px 20px rgba(10, 2, 14, .95), 0 0 10px rgba(10, 2, 14, .9), 0 1px 3px rgba(10, 2, 14, .9); }
@@ -225,6 +232,30 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 .countdown small {
   font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #97755a;
 }
+
+/* "scroll slowly" hint: cover only, fades out on first scroll */
+.scroll-slowly {
+  position: absolute; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 6; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  opacity: .94; transition: opacity .6s ease, transform .6s ease;
+}
+.scroll-slowly .ss-text {
+  font-family: "Great Vibes", cursive; font-size: 22px; line-height: 1.1;
+  color: #ffe9c9;
+  text-shadow: 0 1px 10px rgba(43, 8, 18, .85), 0 0 14px rgba(255, 214, 140, .45);
+}
+.scroll-slowly .ss-chev {
+  width: 18px; height: 18px; margin-top: 1px; opacity: .9;
+  filter: drop-shadow(0 1px 6px rgba(43, 8, 18, .8));
+  animation: ss-bob 2.2s ease-in-out infinite;
+}
+@keyframes ss-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+.scroll-slowly.gone { opacity: 0; transform: translateX(-50%) translateY(8px); }
 
 
 /* ---------- character portals: they enter separately, then meet ---------- */
@@ -484,6 +515,9 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
   .detail-card { padding: 16px 20px 12px; }
   .card-orn { margin-bottom: 8px; }
   .shared-when { margin: 8px 0; }
+  .scroll-slowly { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .scroll-slowly .ss-chev { display: none; }
+  .scroll-slowly .ss-text { font-size: 18px; }
   .portal { width: clamp(112px, 32vw, 150px); }
   .scene-sangeet .portal { width: clamp(102px, 30vw, 138px); }
   .names .name { font-size: clamp(42px, 13vw, 54px); }
@@ -505,5 +539,5 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 
 /* reduced motion: static stacked scenes, no film */
 @media (prefers-reduced-motion: reduce) {
-  .toran, .scroll-hint { animation: none !important; }
+  .toran, .scroll-hint, .scroll-slowly .ss-chev { animation: none !important; }
 }

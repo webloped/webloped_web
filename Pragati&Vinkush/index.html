@@ -10,11 +10,11 @@
 <meta property="og:description" content="Scroll our celebration: Phoolon Ki Haldi, Shagun, Sangeet &amp; Engagement, and the Wedding Ceremony.">
 <meta property="og:image" content="assets/illu-hero.jpg">
 <meta property="og:type" content="website">
-<script>document.documentElement.className += " js";</script>
+<script>document.documentElement.className += " js"; try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=v5">
+<link rel="stylesheet" href="style.css?v=v6.1">
 </head>
 <body>
 
@@ -71,6 +71,11 @@
         <div><strong id="cd-s">–</strong><small>Secs</small></div>
       </div>
     </div>
+
+    <p class="scroll-slowly" id="scrollSlowly" aria-hidden="true">
+      <span class="ss-text">scroll slowly</span>
+      <svg class="ss-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5 12 16l7-6.5" fill="none" stroke="#ffe9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </p>
   </section>
 
   <!-- ============ SCENE 1 · PHOOLON KI HALDI ============ -->
@@ -244,6 +249,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="script.js?v=v5"></script>
+<script src="script.js?v=v6.1"></script>
 </body>
 </html>

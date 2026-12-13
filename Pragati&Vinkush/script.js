@@ -2,6 +2,9 @@
 (function () {
   "use strict";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* always start at the very beginning, even on reload / back-forward */
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  window.scrollTo(0, 0);
 
   /* ---------- marigold torans (generated garland swags) ---------- */
   function buildToran(svg) {
@@ -68,6 +71,14 @@
   }
   window.addEventListener("scroll", onScrollProgress, { passive: true });
   onScrollProgress();
+
+  /* ---------- "scroll slowly" hint: visible only at the very start ---------- */
+  const scrollSlowly = document.getElementById("scrollSlowly");
+  function updateScrollSlowly() {
+    if (scrollSlowly) scrollSlowly.classList.toggle("gone", window.scrollY > 32);
+  }
+  window.addEventListener("scroll", updateScrollSlowly, { passive: true });
+  updateScrollSlowly();
 
   /* ---------- falling petals, recoloured per scene ---------- */
   const canvas = document.getElementById("petals");
@@ -150,6 +161,8 @@
   if (hasGsap && !reduced) {
     document.body.classList.add("filming");
     gsap.registerPlugin(ScrollTrigger);
+    /* mobile URL-bar show/hide changes height only: do not refresh (no jump) */
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const STEP = 1.72, SEG = 2.0, N = scenes.length;
     const tl = gsap.timeline({
@@ -304,15 +317,13 @@
 
     window.addEventListener("load", function () {
       ScrollTrigger.refresh(); onScrollProgress();
-      /* auto-play the cover entrance: glide to the cover hold point,
-         the scrub catch-up animates the characters and names in */
-      setTimeout(function () {
-        const y = filmST.start + 0.17 * (filmST.end - filmST.start);
-        window.scrollTo(0, y);
-      }, 60);
+      /* start from the very beginning: no auto-jump into the film */
+      window.scrollTo(0, 0);
+      updateScrollSlowly();
     });
   } else {
     document.body.classList.add("static");
+    window.addEventListener("load", function () { window.scrollTo(0, 0); updateScrollSlowly(); });
   }
 
   /* ---------- background music: auto-start on first interaction ---------- */
