@@ -1,4 +1,4 @@
-/* Pragati & Vinkush — swipe story in the V5 pinned scroll-film design (7 scenes) */
+/* Pragati & Vinkush — swipe story in the V5 pinned scroll-film design (6 scenes) */
 :root {
   --column: 480px;
   --gold: #b8862f;
@@ -257,29 +257,45 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
   filter: drop-shadow(0 14px 22px rgba(40, 8, 16, .35));
 }
 
-/* ---------- separate characters: enter, meet, blend into the couple image ---------- */
+/* ---------- characters in one continuous scene: enter, meet, settle into the artwork ---------- */
 .chars {
   position: relative;
-  width: 100%; height: min(42svh, 380px);
+  width: 100%; height: min(38svh, 340px);
   display: flex; justify-content: center; align-items: flex-end;
   margin: 2px 0 0;
 }
-.scene-cover .chars { height: min(36svh, 330px); }
+.scene-cover .chars { height: min(34svh, 310px); }
+/* soft contact shadow grounding the couple on the scene floor */
+.ground-shadow {
+  position: absolute; left: 50%; bottom: 0; z-index: 4;
+  width: min(62vw, 300px); height: 30px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(43, 10, 14, .38);
+  filter: blur(6px);
+  pointer-events: none;
+}
 .solo {
   height: 100%; width: auto; max-width: 47vw;
   object-fit: contain; position: relative; z-index: 3;
-  filter: drop-shadow(0 16px 20px rgba(50, 10, 20, .35));
+  filter: drop-shadow(0 8px 12px rgba(50, 10, 20, .26));
   will-change: transform, opacity;
 }
+/* couple artwork bleeds edge-to-edge into the scene background (no card, no panel):
+   only its top edge feathers into the scenery, sides and base run off-frame */
 .couple-img {
-  position: absolute; left: 50%; top: 50%; z-index: 2;
-  height: 100%; width: min(96vw, 620px);
+  position: absolute; left: 50%; bottom: -2px; z-index: 2;
+  height: 114%; width: min(124vw, 580px); max-width: none;
   object-fit: cover; object-position: 50% 30%;
-  border-radius: 26px;
-  -webkit-mask-image: radial-gradient(ellipse 98% 96% at 50% 47%, #000 62%, transparent 98%);
-  mask-image: radial-gradient(ellipse 98% 96% at 50% 47%, #000 62%, transparent 98%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 88%, transparent 100%);
   will-change: transform, opacity;
 }
+.scene-wedding .couple-img { object-position: 50% 38%; }
+.scene-sangeet .couple-img { object-position: 50% 38%; }
+/* static mode: show the settled couple artwork only (no ghost solos layered over it) */
+body.static .solo { display: none; }
+body.static .couple-img { transform: translateX(-50%); }
 .chars .meet-heart { top: 42%; z-index: 5; }
 .scene-sangeet .portal { width: clamp(118px, 33vw, 160px); }
 .meet-heart {
@@ -328,16 +344,15 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 .detail-card .row p span { font-size: 20px; }
 /* cards share centre stage with the characters (overlap their feet) */
 .scene-haldi .detail-card, .scene-wedding .detail-card,
-.scene-shagun .detail-card, .scene-banter .detail-card, .scene-sangeet .detail-card {
+.scene-banter .detail-card, .scene-sangeet .detail-card {
   margin-top: -52px; z-index: 6;
 }
 
 /* ---------- banter scene: the "I'm right" chat card ---------- */
 .scene-banter .scene-title { text-shadow: 0 1px 14px rgba(255, 240, 200, .9); }
-.scene-banter .script-kicker, .scene-shagun .script-kicker {
+.scene-banter .script-kicker {
   text-shadow: 0 1px 12px rgba(255, 240, 200, .95), 0 0 8px rgba(255, 244, 220, .9);
 }
-.scene-shagun .scene-title { text-shadow: 0 1px 14px rgba(255, 240, 200, .9); }
 .chat-row { display: flex; flex-direction: column; align-items: flex-start; max-width: 84%; margin: 0 0 10px; }
 .chat-row.him { margin-left: auto; align-items: flex-end; text-align: right; }
 .chat-row .who {
@@ -359,6 +374,57 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 .detail-card .row + .row { border-top: 1px dashed rgba(184, 134, 47, .4); }
 .detail-card .row p span { font-weight: 500; }
 .detail-card .row p small { display: block; font-size: 13px; color: #97755a; margin-top: 1px; }
+
+/* poolside venue vignette inside the Haldi card: feathered, warm-graded photo */
+.venue-strip {
+  position: relative; height: 80px; margin: 2px 0 10px;
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(184, 134, 47, .55);
+  background: linear-gradient(160deg, #f7b733, #9a5b00);
+}
+.venue-strip img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%;
+  filter: saturate(1.18) sepia(.16) brightness(1.04);
+}
+.venue-strip::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(74, 20, 32, .55));
+}
+.venue-strip figcaption {
+  position: absolute; left: 10px; bottom: 8px; z-index: 1;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: #fff8ec; background: rgba(74, 20, 32, .62);
+  padding: 3px 9px; border-radius: 20px;
+}
+
+/* dress code (optional): a soft, distinct footer inside each event card */
+.dresscode {
+  margin-top: 10px; padding-top: 11px; text-align: center;
+  border-top: 1px dashed rgba(184, 134, 47, .45);
+}
+.dc-label {
+  font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  color: #a85b10;
+}
+.dc-theme {
+  font-family: "Great Vibes", cursive; font-size: 25px; line-height: 1.25;
+  color: #57101e; margin-top: 1px;
+}
+.dc-swatches { display: flex; justify-content: center; gap: 7px; margin: 5px 0 6px; }
+.dc-swatches span {
+  width: 17px; height: 17px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 252, 244, .95);
+  box-shadow: 0 1px 4px rgba(90, 45, 5, .35), inset 0 0 0 1px rgba(120, 70, 10, .25);
+}
+.dc-desc {
+  font-family: "Cormorant Garamond", serif; font-style: italic;
+  font-size: 15.5px; line-height: 1.45; color: #8a5a1e;
+  max-width: 300px; margin: 0 auto;
+}
+.scene-sangeet .dresscode { border-top-color: rgba(227, 185, 89, .4); }
+.scene-sangeet .dc-label { color: var(--gold-light); }
+.scene-sangeet .dc-theme { color: #fff3e0; }
+.scene-sangeet .dc-desc { color: #ffe9c9; }
 .ico {
   width: 20px; height: 20px; flex: none; margin-top: 2px;
   fill: none; stroke: var(--gold); stroke-width: 1.7;
@@ -423,39 +489,43 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 .big-dates em { font-style: italic; color: var(--gold-light); font-size: .62em; }
 /* swipe finale countdown to the wedding ceremony */
 .finale-cd-label {
-  margin-top: 8px; text-align: center;
+  margin-top: 6px; text-align: center;
   font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
-  color: #f3d9c2; line-height: 1.6;
+  color: #f3d9c2; line-height: 1.45;
 }
 .finale-cd-label span {
-  font-family: "Cormorant Garamond", serif; font-size: 16.5px; font-weight: 600;
+  font-family: "Cormorant Garamond", serif; font-size: 14px; font-weight: 600;
   letter-spacing: .03em; text-transform: none; color: #fff8ec;
 }
-.finale-countdown { margin-top: 7px; }
-.finale-countdown div { min-width: 50px; padding: 5px 4px 4px; background: rgba(255, 250, 240, .88); }
-.finale-countdown strong { font-size: 21px; }
-/* make room for the countdown in the finale */
-.scene-finale .scene-inner { padding-top: 46px; padding-bottom: 8px; }
-.scene-finale .big-dates { font-size: clamp(30px, 8.5vw, 42px); }
-.scene-finale .wide-arch { width: min(68vw, 288px); aspect-ratio: 16 / 7.4; margin-top: 9px; }
-.scene-finale .summary { margin-top: 9px; padding: 8px 18px 4px; }
-.scene-finale .sum-row { padding: 6px 0; }
-.scene-finale .sum-row strong { font-size: 17.5px; }
-.scene-finale .sum-row small { font-size: 12.5px; }
-.scene-finale .map-btns { margin-top: 9px; }
-.scene-finale .map-btn { padding: 11px 10px; }
-.scene-finale .closing { margin-top: 9px; font-size: 15px; }
-.scene-finale .finale-sign { margin-top: 6px; }
-.scene-finale .finale-names { font-size: 32px; }
+.finale-countdown { margin-top: 6px; }
+.finale-countdown div { min-width: 48px; padding: 5px 4px 4px; background: rgba(255, 250, 240, .88); }
+.finale-countdown strong { font-size: 19px; }
+/* make room for the countdown, portrait and RSVP in the finale */
+.scene-finale .scene-inner { padding-top: 42px; padding-bottom: 8px; }
+.scene-finale .script-kicker { font-size: 26px; }
+.scene-finale .big-dates { font-size: clamp(28px, 8vw, 38px); }
+.scene-finale .wide-arch { width: min(36vw, 144px); aspect-ratio: 3 / 4; margin-top: 8px; }
+.scene-finale .toran { height: 46px; }
+.scene-finale .summary { margin-top: 8px; padding: 7px 16px 3px; }
+.scene-finale .sum-row { padding: 4px 0; }
+.scene-finale .sum-row strong { font-size: 16.5px; }
+.scene-finale .sum-row small { font-size: 11.5px; line-height: 1.35; }
+.scene-finale .map-btns { margin-top: 8px; }
+.scene-finale .map-btn { padding: 9px 8px; font-size: 13.5px; }
+.scene-finale .cal-row { margin-top: 7px; }
+.scene-finale .closing { margin-top: 6px; font-size: 14px; }
+.scene-finale .finale-sign { margin-top: 3px; }
+.scene-finale .finale-names { font-size: 27px; }
+/* couple portrait: full frame at its natural 3:4 ratio, in a soft arch */
 .wide-arch {
-  width: min(84vw, 358px); aspect-ratio: 16 / 8.6;
-  border-radius: 150px 150px 16px 16px;
+  width: min(36vw, 144px); aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 18px 18px;
   overflow: hidden; flex: none; margin-top: 12px;
-  background: transparent;
-  -webkit-mask-image: radial-gradient(ellipse 98% 95% at 50% 47%, #000 62%, transparent 98%);
-  mask-image: radial-gradient(ellipse 98% 95% at 50% 47%, #000 62%, transparent 98%);
+  border: 1.5px solid rgba(227, 185, 89, .85);
+  box-shadow: 0 0 0 4px rgba(58, 8, 20, .45), 0 18px 36px rgba(30, 2, 10, .5);
+  background: rgba(58, 8, 20, .35);
 }
-.wide-arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.wide-arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .summary {
   position: relative;
   width: min(88vw, 366px); margin-top: 12px;
@@ -480,7 +550,6 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 .sum-row small { font-size: 13px; font-weight: 300; color: #f3d9c2; letter-spacing: .03em; }
 .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(255, 248, 236, .18); }
 .d-haldi { background: #f5a623; }
-.d-shagun { background: #ffd166; }
 .d-sangeet { background: #ff5d8f; }
 .d-wedding { background: #e0314f; }
 .map-btns { display: flex; gap: 10px; margin-top: 12px; width: min(88vw, 366px); }
@@ -496,6 +565,25 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 .map-btn:active { transform: scale(.98); }
 .cal-row { margin-top: 10px; width: min(88vw, 366px); }
 .cal-row .map-btn { width: 100%; font-family: inherit; cursor: pointer; }
+/* RSVP closing block */
+.rsvp { margin-top: 10px; text-align: center; width: min(88vw, 366px); }
+.rsvp-title {
+  font-family: "Great Vibes", cursive; font-size: 30px; line-height: 1.1;
+  color: var(--gold-light); text-shadow: 0 2px 14px rgba(30, 2, 10, .65);
+}
+.rsvp-msg {
+  font-size: 13.5px; font-weight: 300; line-height: 1.5; color: #ffeedd;
+  max-width: 320px; margin: 2px auto 6px;
+  text-shadow: 0 2px 12px rgba(30, 2, 10, .7);
+}
+.rsvp-btn {
+  display: inline-block; text-decoration: none;
+  font-size: 14px; font-weight: 600; letter-spacing: .06em;
+  color: #57101e; background: linear-gradient(180deg, #f6d27a, #dfae4e);
+  border: 1px solid #b8862f; border-radius: 999px; padding: 10px 26px;
+  box-shadow: 0 12px 24px rgba(30, 2, 10, .45);
+}
+.rsvp-btn:active { transform: scale(.98); }
 .finale-sign { justify-content: center; }
 .map-btn .ico { stroke: #57101e; margin-top: 0; width: 17px; height: 17px; }
 .closing {
@@ -519,10 +607,27 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 }
 .foot { margin-top: 8px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #f0cfae; }
 
+/* medium screens: finale gets a gentle squeeze so every block fits one screen */
+@media (max-height: 880px) {
+  .scene-finale .script-kicker { font-size: 26px; }
+  .scene-finale .big-dates { font-size: clamp(26px, 7.5vw, 30px); }
+  .scene-finale .wide-arch { width: min(28vw, 114px); margin-top: 6px; }
+  .scene-finale .summary { margin-top: 7px; padding-top: 6px; }
+  .scene-finale .sum-row small { font-size: 11px; }
+  .scene-finale .closing { font-size: 13.5px; }
+  .scene-finale .map-btns { margin-top: 7px; }
+  .scene-finale .cal-row { margin-top: 7px; }
+  .scene-finale .closing { margin-top: 6px; }
+  .scene-finale .finale-names { font-size: 27px; }
+  .rsvp { margin-top: 8px; }
+  .rsvp-title { font-size: 27px; }
+  .rsvp-msg { margin-bottom: 7px; }
+}
+
 /* short screens: tighten scene internals so nothing clips */
 @media (max-height: 700px) {
-  .scene-inner { padding-top: 46px; }
-  .scene-finale .wide-arch { width: 68vw; aspect-ratio: 16 / 6.2; margin-top: 6px; }
+  .scene-inner { padding-top: 40px; }
+  .scene-finale .wide-arch { width: min(28vw, 104px); aspect-ratio: 3 / 4; margin-top: 5px; }
   .scene-finale .foot { display: none; }
   .scene-finale .scene-inner { padding-top: 40px; padding-bottom: 8px; }
   .scene-finale .summary { padding-top: 2px; padding-bottom: 2px; margin-top: 8px; padding-left: 16px; padding-right: 16px; }
@@ -556,11 +661,13 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
   .scene-finale .script-kicker { font-size: 24px; }
   .scene-finale .big-dates { font-size: 26px; }
   .scene-finale .finale-countdown { margin-top: 5px; }
-  .scene-finale .wide-arch { width: 60vw; aspect-ratio: 16 / 6; margin-top: 7px; }
+  .scene-finale .wide-arch { width: min(21vw, 72px); aspect-ratio: 3 / 4; margin-top: 4px; }
   .scene-finale .summary { margin-top: 7px; padding: 4px 16px 2px; }
   .scene-finale .sum-row { padding: 4.5px 0; }
-  .scene-finale .sum-row strong { font-size: 15.5px; }
-  .scene-finale .sum-row small { font-size: 11px; }
+  .scene-finale .sum-row strong { font-size: 14.5px; }
+  .scene-finale .sum-row small { font-size: 10px; }
+  .finale-cd-label { font-size: 0; line-height: 0; margin-top: 3px; }
+  .finale-cd-label span { font-size: 12px; line-height: 1.3; }
   .scene-finale .map-btns { margin-top: 7px; }
   .scene-finale .map-btn { padding: 9px 8px; font-size: 13px; }
   .scene-finale .cal-row { margin-top: 7px; }
@@ -568,11 +675,30 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
   .scene-finale .finale-sign { margin-top: 4px; }
   .scene-finale .finale-names { font-size: 26px; }
   .countdown div { min-width: 50px; }
-  .detail-card .row { padding: 5px 0; font-size: 17px; }
-  .detail-card .row p span { font-size: 17px; }
+  .detail-card .row { padding: 4px 0; font-size: 16px; }
+  .detail-card .row p span { font-size: 16px; }
   .scene-title { font-size: 30px; }
-  .wide-arch { aspect-ratio: 16 / 7.6; }
+  .wide-arch { aspect-ratio: 3 / 4; }
   .sum-row { padding: 7px 0; }
+  .venue-strip { height: 44px; margin-bottom: 6px; }
+  .dresscode { margin-top: 7px; padding-top: 8px; }
+  .dc-theme { font-size: 19px; }
+  .dc-desc { font-size: 12.5px; }
+  .card-note { margin-bottom: 8px; }
+  .dc-swatches span { width: 14px; height: 14px; }
+  .rsvp { margin-top: 7px; }
+  .rsvp-title { font-size: 24px; }
+  .rsvp-msg { font-size: 12px; margin-bottom: 6px; }
+  .rsvp-btn { padding: 9px 20px; font-size: 13px; }
+  .scene-finale .closing { display: none; }
+  .scene-finale .finale-sign { margin-top: 1px; }
+  .scene-finale .finale-names { font-size: 24px; }
+  .scene-finale .sum-row { padding: 4px 0; }
+  .scene-finale .map-btns { margin-top: 6px; }
+  .scene-finale .cal-row { margin-top: 6px; }
+  .rsvp { margin-top: 5px; }
+  .finale-cd-label { margin-top: 2px; }
+  .scene-finale .big-dates { line-height: 1.05; }
 }
 /* narrow screens */
 @media (max-width: 360px) {

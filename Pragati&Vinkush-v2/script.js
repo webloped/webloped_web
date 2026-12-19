@@ -1,4 +1,4 @@
-/* Pragati & Vinkush — swipe story (7 slides) in the V5 pinned scroll-film design */
+/* Pragati & Vinkush — swipe story (6 slides) in the V5 pinned scroll-film design */
 (function () {
   "use strict";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -84,7 +84,6 @@
     [255, 150, 170], /* cover rose */
     [230, 126, 34],  /* Toronto autumn orange */
     [243, 156, 18],  /* haldi marigold */
-    [255, 179, 198], /* shagun blush */
     [240, 84, 140],  /* sangeet pink */
     [201, 24, 74],   /* wedding deep rose */
     [255, 209, 102]  /* finale gold */
@@ -212,25 +211,27 @@
       const coupleImg = scene.querySelector(".couple-img");
       const soloHeart = scene.querySelector(".chars .meet-heart");
       if (soloHim && soloHer && coupleImg) {
-        gsap.set(coupleImg, { xPercent: -50, yPercent: -50 });
+        gsap.set(coupleImg, { xPercent: -50 });
+        const groundShadow = scene.querySelector(".ground-shadow");
         const herScale = scene.classList.contains("scene-haldi") ? 1.18 : 1;
-        /* every scene except haldi: shrink back together in the middle, exit inwards.
-           haldi only: shrink back apart, exit upwards. (By class, not index:
-           the banter scene sits between cover and haldi in this version.) */
-        const inward = !scene.classList.contains("scene-haldi");
-        const shrinkX = inward ? 14 : 64;
+        /* the couple settles close together in the middle (haldi keeps a
+           little playful space), grounded on the scene floor */
+        const shrinkX = scene.classList.contains("scene-haldi") ? 24 : 7;
         /* one smooth glide in: enter from opposite sides, keep drifting
            in while shrinking to couple size (no pauses between moves) */
         tl.fromTo(soloHim, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "power1.out" }, S + 0.05);
         tl.fromTo(soloHer, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "power1.out" }, S + 0.05);
+        if (groundShadow) {
+          tl.fromTo(groundShadow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: "power1.out" }, S + 0.3);
+        }
         tl.fromTo(soloHim, { x: -200, transformOrigin: "50% 100%" },
           { keyframes: [
-            { x: -28, duration: 0.5, ease: "power1.out" },
+            { x: -15, duration: 0.5, ease: "power1.out" },
             { x: -shrinkX, duration: 0.85, ease: "power1.out" }
           ] }, S + 0.05);
         tl.fromTo(soloHer, { x: 200, transformOrigin: "50% 100%" },
           { keyframes: [
-            { x: 28, duration: 0.5, ease: "power1.out" },
+            { x: 15, duration: 0.5, ease: "power1.out" },
             { x: shrinkX, duration: 0.85, ease: "power1.out" }
           ] }, S + 0.05);
         tl.fromTo(soloHim, { scale: 1.06 },
@@ -248,10 +249,10 @@
         tl.to(soloHim, { autoAlpha: 0, duration: 0.25, ease: "power1.inOut" }, S + 1.18);
         tl.to(soloHer, { autoAlpha: 0, duration: 0.25, ease: "power1.inOut" }, S + 1.18);
         if (!last) {
-          if (inward) {
-            tl.to(coupleImg, { autoAlpha: 0, scale: 0.8, transformOrigin: "50% 50%", duration: 0.42, ease: "power2.in" }, S + 1.68);
-          } else {
-            tl.to(coupleImg, { autoAlpha: 0, y: -34, scale: 0.98, duration: 0.4, ease: "power2.in" }, S + 1.68);
+          /* grounded exit: the artwork settles gently into the floor as it fades */
+          tl.to(coupleImg, { autoAlpha: 0, scale: 0.94, transformOrigin: "50% 100%", duration: 0.42, ease: "power2.in" }, S + 1.68);
+          if (groundShadow) {
+            tl.to(groundShadow, { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, S + 1.68);
           }
         }
       }
@@ -421,7 +422,6 @@
       const body = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pragati Vinkush Wedding//EN", "CALSCALE:GREGORIAN",
         ev("haldi-20270227@pragati-vinkush", "Phoolon Wali Haldi", "MK Hotel, Amritsar", "20270227T130000", "20270227T153000"),
-        ev("shagun-20270227@pragati-vinkush", "Shagun", "MK Hotel, Amritsar", "20270227T180000", "20270227T193000"),
         ev("sangeet-20270227@pragati-vinkush", "Sangeet & Engagement", "MK Hotel, Amritsar", "20270227T200000", "20270227T223000"),
         ev("wedding-20270228@pragati-vinkush", "The Wedding", "Sarovar Premier, Amritsar (Formerly known as Circuit House)", "20270228T170000", "20270228T200000"),
         "END:VCALENDAR"
