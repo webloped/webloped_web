@@ -1,4 +1,4 @@
-/* Pragati & Vinkush — swipe story in the V5 pinned scroll-film design (6 scenes) */
+/* Pragati & Vinkush — swipe story in the V8 pinned scroll-film design (7 scenes) */
 :root {
   --column: 480px;
   --gold: #b8862f;
@@ -126,11 +126,12 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
   transform: scale(1.12); will-change: transform;
 }
 .scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.scrim-soft { background: linear-gradient(180deg, rgba(90, 25, 40, .46) 0%, rgba(90, 25, 40, .16) 24%, transparent 40%, transparent 52%, rgba(70, 18, 30, .72) 100%); }
-.scrim-light { background: linear-gradient(180deg, rgba(255, 190, 60, .16) 0%, transparent 32%, transparent 52%, rgba(120, 60, 0, .40) 100%); }
+.scrim-soft { background: linear-gradient(180deg, rgba(90, 25, 40, .55) 0%, rgba(90, 25, 40, .22) 24%, rgba(90, 25, 40, .08) 45%, rgba(70, 18, 30, .34) 68%, rgba(70, 18, 30, .78) 100%); }
+.scrim-light { background: linear-gradient(180deg, rgba(255, 190, 60, .22) 0%, transparent 32%, transparent 52%, rgba(120, 60, 0, .55) 100%); }
+.scrim-moments { background: linear-gradient(180deg, rgba(74, 16, 30, .62) 0%, rgba(74, 16, 30, .30) 30%, rgba(58, 8, 20, .42) 62%, rgba(58, 8, 20, .72) 100%); }
 .scrim-dark { background: radial-gradient(ellipse 96% 36% at 50% 15%, rgba(10, 4, 20, .68), transparent 72%), radial-gradient(ellipse at 50% 42%, transparent 40%, rgba(8, 3, 18, .55) 100%), linear-gradient(180deg, rgba(10, 4, 20, .38), transparent 32%, rgba(10, 4, 20, .55)); }
 .scrim-warm { background: linear-gradient(180deg, rgba(46, 6, 16, .34) 0%, transparent 32%, transparent 58%, rgba(46, 6, 16, .50) 100%); }
-.scrim-finale { background: linear-gradient(180deg, rgba(58, 8, 20, .58) 0%, rgba(58, 8, 20, .42) 55%, rgba(58, 8, 20, .62) 100%); }
+.scrim-finale { background: linear-gradient(180deg, rgba(58, 8, 20, .70) 0%, rgba(58, 8, 20, .50) 55%, rgba(58, 8, 20, .68) 100%); }
 
 /* garland toran pinned to the top of every scene */
 .toran {
@@ -147,13 +148,13 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 /* ---------- typography ---------- */
 .blessing {
   font-family: "Cormorant Garamond", serif; font-size: 20px; font-weight: 600;
-  color: #57101e; letter-spacing: .04em;
-  text-shadow: 0 1px 16px rgba(255, 244, 220, 1), 0 0 6px rgba(255, 244, 220, .95), 0 0 22px rgba(255, 244, 220, .8);
+  color: #4a0e1a; letter-spacing: .04em;
+  text-shadow: 0 1px 18px rgba(255, 244, 220, 1), 0 0 8px rgba(255, 244, 220, 1), 0 0 26px rgba(255, 244, 220, .9), 0 1px 2px rgba(255, 244, 220, .9);
 }
 .invite-line {
-  font-size: clamp(11.5px, 3.4vw, 14.5px); font-weight: 500; letter-spacing: .05em; white-space: nowrap;
-  color: #57101e; margin: 4px 0 2px;
-  text-shadow: 0 1px 16px rgba(255, 244, 220, 1), 0 0 6px rgba(255, 244, 220, .95), 0 0 22px rgba(255, 244, 220, .8);
+  font-size: clamp(11.5px, 3.4vw, 14.5px); font-weight: 600; letter-spacing: .05em; white-space: nowrap;
+  color: #4a0e1a; margin: 4px 0 2px;
+  text-shadow: 0 1px 18px rgba(255, 244, 220, 1), 0 0 8px rgba(255, 244, 220, 1), 0 0 26px rgba(255, 244, 220, .9), 0 1px 2px rgba(255, 244, 220, .9);
 }
 .script-kicker {
   font-family: "Great Vibes", cursive;
@@ -165,7 +166,7 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
   font-size: clamp(32px, 9vw, 44px); line-height: 1.12;
   color: var(--ink-dark); margin: 0 0 4px;
 }
-.scene-title em { font-style: italic; color: #a85b10; }
+.scene-title em { font-style: italic; color: #96490a; }
 .scene-title.light { color: #fff3e0; text-shadow: 0 2px 16px rgba(30, 2, 10, .6); }
 .scene-title.light em { color: var(--gold-light); }
 .scene-note {
@@ -178,20 +179,37 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 .card-note {
   font-family: "Cormorant Garamond", serif; font-style: italic;
   font-size: 16.5px; line-height: 1.5; text-align: center;
-  color: #8a5a1e; margin: 0 0 12px;
+  color: #7c4a10; margin: 0 0 12px;
 }
-.scene-haldi .script-kicker { text-shadow: 0 1px 12px rgba(255, 240, 200, .9); }
-.scene-haldi .scene-title { text-shadow: 0 1px 14px rgba(255, 240, 200, .85); }
+.scene-haldi .script-kicker { color: #96490a; text-shadow: 0 1px 12px rgba(255, 240, 200, .95), 0 0 8px rgba(255, 240, 200, .9), 0 0 22px rgba(255, 240, 200, .85); }
+.scene-haldi .scene-title { text-shadow: 0 1px 14px rgba(255, 240, 200, .95), 0 0 8px rgba(255, 240, 200, .9), 0 0 24px rgba(255, 240, 200, .85), 0 1px 3px rgba(255, 240, 200, .9); }
 .scene-sangeet .script-kicker.light { text-shadow: 0 2px 16px rgba(12, 2, 16, .95), 0 0 10px rgba(12, 2, 16, .9), 0 1px 3px rgba(12, 2, 16, .9); }
 .scene-sangeet .scene-title.light { text-shadow: 0 2px 20px rgba(10, 2, 14, .95), 0 0 10px rgba(10, 2, 14, .9), 0 1px 3px rgba(10, 2, 14, .9); }
 .scene-sangeet .card-when .t { text-shadow: 0 1px 10px rgba(20, 2, 18, .85); }
-.scene-wedding .script-kicker.light { text-shadow: 0 2px 14px rgba(30, 2, 10, .85), 0 0 8px rgba(30, 2, 10, .8), 0 1px 3px rgba(30, 2, 10, .9); }
+/* wedding slide sits on a bright floral canopy: dark text with a cream halo
+   reads far better there than pale text */
+.scene-wedding .script-kicker.light {
+  color: #96490a;
+  text-shadow: 0 1px 12px rgba(255, 240, 200, .95), 0 0 8px rgba(255, 240, 200, .9), 0 0 22px rgba(255, 240, 200, .85), 0 1px 3px rgba(255, 240, 200, .9);
+}
+.scene-wedding .scene-title.light {
+  color: var(--ink-dark);
+  text-shadow: 0 1px 14px rgba(255, 240, 200, .95), 0 0 8px rgba(255, 240, 200, .9), 0 0 24px rgba(255, 240, 200, .85), 0 1px 3px rgba(255, 240, 200, .9);
+}
+.scene-wedding .scene-title.light em { color: #96490a; }
+.scene-moments .script-kicker {
+  color: #652f05;
+  text-shadow: 0 1px 12px rgba(255, 240, 200, .95), 0 0 8px rgba(255, 240, 200, .9), 0 0 22px rgba(255, 240, 200, .85), 0 1px 3px rgba(255, 240, 200, .9);
+}
+.scene-moments .scene-title {
+  text-shadow: 0 1px 14px rgba(255, 240, 200, .95), 0 0 8px rgba(255, 240, 200, .9), 0 0 24px rgba(255, 240, 200, .85), 0 1px 3px rgba(255, 240, 200, .9);
+}
 
 .names { margin-top: 6px; line-height: 1.02; }
 .names .name {
   font-family: "Great Vibes", cursive; font-weight: 400;
-  font-size: clamp(50px, 14.5vw, 64px); color: #671224; display: block;
-  text-shadow: 0 2px 20px rgba(255, 240, 210, 1), 0 0 8px rgba(255, 240, 210, .95), 0 0 28px rgba(255, 240, 210, .85), 0 1px 3px rgba(255, 240, 210, .9);
+  font-size: clamp(50px, 14.5vw, 64px); color: #57101e; display: block;
+  text-shadow: 0 2px 22px rgba(255, 240, 210, 1), 0 0 10px rgba(255, 240, 210, 1), 0 0 32px rgba(255, 240, 210, .9), 0 1px 3px rgba(255, 240, 210, .95), 0 1px 2px rgba(87, 16, 30, .45);
 }
 .names .amp {
   font-family: "Great Vibes", cursive; display: block;
@@ -206,8 +224,10 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
 /* swipe cover story line under the names */
 .cover-story {
   font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600;
-  font-size: 19px; line-height: 1.45; color: #57101e;
+  font-size: 19px; line-height: 1.45; color: #4a0e1a;
   max-width: 340px; margin-top: 8px;
+  padding: 10px 18px 12px; border-radius: 18px;
+  background: rgba(255, 248, 236, .62);
   text-shadow: 0 1px 18px rgba(255, 244, 220, 1), 0 0 8px rgba(255, 244, 220, .95), 0 0 26px rgba(255, 244, 220, .85);
 }
 .date-pill {
@@ -215,14 +235,14 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
   font-size: 13.5px; font-weight: 500; letter-spacing: .13em; text-transform: uppercase;
   color: var(--maroon);
   border: 1px solid rgba(184, 134, 47, .65);
-  background: rgba(255, 250, 240, .62);
+  background: rgba(255, 250, 240, .88);
   padding: 10px 20px; border-radius: 999px;
   text-shadow: none;
 }
 .countdown { display: flex; gap: 8px; margin-top: 10px; }
 .countdown div {
   min-width: 58px; padding: 8px 5px 6px;
-  background: rgba(255, 250, 240, .80);
+  background: rgba(255, 250, 240, .94);
   border: 1px solid rgba(184, 134, 47, .45);
   border-radius: 13px;
 }
@@ -231,7 +251,7 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
   font-size: 30px; font-weight: 600; line-height: 1; color: var(--maroon);
 }
 .countdown small {
-  font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #97755a;
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #7d5a34;
 }
 
 
@@ -292,6 +312,14 @@ body.static .scene-inner { padding: 66px 22px 60px; min-height: 100svh; }
   will-change: transform, opacity;
 }
 .scene-wedding .couple-img { object-position: 50% 38%; }
+/* cover: transparent cut-out of the couple over the slide's own scenery
+   (the photo's palace/fountain background is removed) */
+.scene-cover .couple-img.couple-cutout {
+  width: auto; max-width: 92vw; height: 102%;
+  object-fit: contain;
+  -webkit-mask-image: none; mask-image: none;
+  filter: drop-shadow(0 10px 14px rgba(50, 10, 20, .35));
+}
 .scene-sangeet .couple-img { object-position: 50% 38%; }
 /* static mode: show the settled couple artwork only (no ghost solos layered over it) */
 body.static .solo { display: none; }
@@ -349,15 +377,16 @@ body.static .couple-img { transform: translateX(-50%); }
 }
 
 /* ---------- banter scene: the "I'm right" chat card ---------- */
-.scene-banter .scene-title { text-shadow: 0 1px 14px rgba(255, 240, 200, .9); }
+.scene-banter .scene-title { text-shadow: 0 1px 14px rgba(255, 240, 200, .95), 0 0 8px rgba(255, 240, 200, .9), 0 0 24px rgba(255, 240, 200, .85), 0 1px 3px rgba(255, 240, 200, .9); }
 .scene-banter .script-kicker {
-  text-shadow: 0 1px 12px rgba(255, 240, 200, .95), 0 0 8px rgba(255, 244, 220, .9);
+  color: #96490a;
+  text-shadow: 0 1px 12px rgba(255, 240, 200, .95), 0 0 8px rgba(255, 244, 220, .95), 0 0 22px rgba(255, 240, 200, .85);
 }
 .chat-row { display: flex; flex-direction: column; align-items: flex-start; max-width: 84%; margin: 0 0 10px; }
 .chat-row.him { margin-left: auto; align-items: flex-end; text-align: right; }
 .chat-row .who {
   font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
-  color: #a85b10; margin: 0 4px 2px;
+  color: #96490a; margin: 0 4px 2px;
 }
 .chat-row .bubble {
   font-family: "Cormorant Garamond", serif; font-size: 19px; font-weight: 600; line-height: 1.3;
@@ -373,29 +402,7 @@ body.static .couple-img { transform: translateX(-50%); }
 .scene-sangeet .shared-when { margin: 8px 0 2px; background: rgba(26, 4, 22, .88); box-shadow: 0 4px 18px rgba(8, 1, 14, .55); }
 .detail-card .row + .row { border-top: 1px dashed rgba(184, 134, 47, .4); }
 .detail-card .row p span { font-weight: 500; }
-.detail-card .row p small { display: block; font-size: 13px; color: #97755a; margin-top: 1px; }
-
-/* poolside venue vignette inside the Haldi card: feathered, warm-graded photo */
-.venue-strip {
-  position: relative; height: 80px; margin: 2px 0 10px;
-  border-radius: 12px; overflow: hidden;
-  border: 1px solid rgba(184, 134, 47, .55);
-  background: linear-gradient(160deg, #f7b733, #9a5b00);
-}
-.venue-strip img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%;
-  filter: saturate(1.18) sepia(.16) brightness(1.04);
-}
-.venue-strip::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(74, 20, 32, .55));
-}
-.venue-strip figcaption {
-  position: absolute; left: 10px; bottom: 8px; z-index: 1;
-  font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-  color: #fff8ec; background: rgba(74, 20, 32, .62);
-  padding: 3px 9px; border-radius: 20px;
-}
+.detail-card .row p small { display: block; font-size: 13px; color: #7d5a34; margin-top: 1px; }
 
 /* dress code (optional): a soft, distinct footer inside each event card */
 .dresscode {
@@ -404,7 +411,7 @@ body.static .couple-img { transform: translateX(-50%); }
 }
 .dc-label {
   font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
-  color: #a85b10;
+  color: #96490a;
 }
 .dc-theme {
   font-family: "Great Vibes", cursive; font-size: 25px; line-height: 1.25;
@@ -418,7 +425,7 @@ body.static .couple-img { transform: translateX(-50%); }
 }
 .dc-desc {
   font-family: "Cormorant Garamond", serif; font-style: italic;
-  font-size: 15.5px; line-height: 1.45; color: #8a5a1e;
+  font-size: 15.5px; line-height: 1.45; color: #7c4a10;
   max-width: 300px; margin: 0 auto;
 }
 .scene-sangeet .dresscode { border-top-color: rgba(227, 185, 89, .4); }
@@ -473,25 +480,52 @@ body.static .couple-img { transform: translateX(-50%); }
   text-align: center;
 }
 .scene-sangeet .card-tag { color: #ffe9c9; }
-.card-when { margin: 2px 0 4px; color: #b35c12; text-align: center; }
+.card-when { margin: 2px 0 4px; color: #96490a; text-align: center; }
 .scene-sangeet .card-when { color: var(--gold-light); }
 .card-when .t { font-family: "Cormorant Garamond", serif; font-size: 32px; font-weight: 600; }
 .card-when .onw { font-style: italic; font-size: 12.5px; }
 .detail-card.compact .row { font-size: 14.5px; padding: 6px 0; gap: 7px; }
 .detail-card.compact .ico { width: 21px; height: 21px; padding: 3.5px; margin-top: 0; }
 
+/* ---------- favourite moments: tilted polaroids on the shared stage ---------- */
+.moments {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  margin-top: 10px; width: 100%;
+}
+.moments-row { display: flex; gap: 14px; justify-content: center; }
+.moment-pol {
+  width: min(37vw, 168px);
+  background: linear-gradient(180deg, #fffcf4 0%, #fff3dc 100%);
+  border: 1px solid rgba(184, 134, 47, .65);
+  border-radius: 6px; padding: 8px 8px 5px;
+  box-shadow: 0 0 0 3px rgba(255, 250, 238, .55), 0 18px 32px rgba(60, 10, 24, .5);
+  transform: rotate(var(--r, -2deg));
+  will-change: transform, opacity;
+}
+.moment-pol.wide { width: min(52vw, 216px); }
+.moment-pol img {
+  width: 100%; aspect-ratio: 3 / 3.4; object-fit: cover; object-position: 50% 26%;
+  border-radius: 2px;
+}
+.moment-pol figcaption {
+  font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600;
+  font-size: 14.5px; line-height: 1.25; text-align: center;
+  color: #7a1f33; padding: 6px 2px 4px;
+}
+
 /* ---------- finale ---------- */
 .big-dates {
   font-family: "Cormorant Garamond", serif; font-weight: 600;
   font-size: clamp(36px, 10vw, 48px); line-height: 1.12; color: #fff8ec;
-  text-shadow: 0 2px 16px rgba(30, 2, 10, .65);
+  text-shadow: 0 2px 16px rgba(30, 2, 10, .85), 0 0 8px rgba(30, 2, 10, .8), 0 1px 3px rgba(30, 2, 10, .9);
 }
 .big-dates em { font-style: italic; color: var(--gold-light); font-size: .62em; }
 /* swipe finale countdown to the wedding ceremony */
 .finale-cd-label {
   margin-top: 6px; text-align: center;
-  font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
-  color: #f3d9c2; line-height: 1.45;
+  font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  color: #ffeedd; line-height: 1.45;
+  text-shadow: 0 1px 10px rgba(30, 2, 10, .85), 0 1px 3px rgba(30, 2, 10, .9);
 }
 .finale-cd-label span {
   font-family: "Cormorant Garamond", serif; font-size: 14px; font-weight: 600;
@@ -531,7 +565,7 @@ body.static .couple-img { transform: translateX(-50%); }
   width: min(88vw, 366px); margin-top: 12px;
   background:
     radial-gradient(circle at 50% 0%, rgba(255, 170, 120, .16), transparent 55%),
-    linear-gradient(165deg, rgba(74, 14, 34, .82), rgba(46, 6, 18, .74));
+    linear-gradient(165deg, rgba(74, 14, 34, .94), rgba(46, 6, 18, .90));
   border: 1px solid rgba(227, 185, 89, .65);
   border-radius: 20px; padding: 10px 20px 6px;
   text-align: left; backdrop-filter: blur(3px);
@@ -547,7 +581,7 @@ body.static .couple-img { transform: translateX(-50%); }
   font-family: "Cormorant Garamond", serif; font-size: 19px; font-weight: 600;
   display: block; color: #fff8ec; line-height: 1.2;
 }
-.sum-row small { font-size: 13px; font-weight: 300; color: #f3d9c2; letter-spacing: .03em; }
+.sum-row small { font-size: 13px; font-weight: 400; color: #ffe9d2; letter-spacing: .03em; }
 .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(255, 248, 236, .18); }
 .d-haldi { background: #f5a623; }
 .d-sangeet { background: #ff5d8f; }
@@ -563,8 +597,6 @@ body.static .couple-img { transform: translateX(-50%); }
   white-space: nowrap;
 }
 .map-btn:active { transform: scale(.98); }
-.cal-row { margin-top: 10px; width: min(88vw, 366px); }
-.cal-row .map-btn { width: 100%; font-family: inherit; cursor: pointer; }
 /* RSVP closing block */
 .rsvp { margin-top: 10px; text-align: center; width: min(88vw, 366px); }
 .rsvp-title {
@@ -680,7 +712,9 @@ body.static .couple-img { transform: translateX(-50%); }
   .scene-title { font-size: 30px; }
   .wide-arch { aspect-ratio: 3 / 4; }
   .sum-row { padding: 7px 0; }
-  .venue-strip { height: 44px; margin-bottom: 6px; }
+  .moment-pol { width: min(33vw, 148px); }
+  .moment-pol.wide { width: min(46vw, 188px); }
+  .moment-pol figcaption { font-size: 12.5px; }
   .dresscode { margin-top: 7px; padding-top: 8px; }
   .dc-theme { font-size: 19px; }
   .dc-desc { font-size: 12.5px; }

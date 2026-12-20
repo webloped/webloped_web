@@ -1,4 +1,4 @@
-/* Pragati & Vinkush — swipe story (6 slides) in the V5 pinned scroll-film design */
+/* Pragati & Vinkush — swipe story (7 slides) in the V8 pinned scroll-film design */
 (function () {
   "use strict";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,7 +39,7 @@
   }
   document.querySelectorAll(".toran").forEach(buildToran);
 
-  /* ---------- countdowns: cover to the Haldi, finale to the Wedding ---------- */
+  /* ---------- countdown: finale to the Wedding ---------- */
   function makeCountdown(prefix, iso) {
     return {
       at: new Date(iso).getTime(),
@@ -48,7 +48,6 @@
     };
   }
   const countdowns = [
-    makeCountdown("cd", "2027-02-27T13:00:00+05:30"),
     makeCountdown("fd", "2027-02-28T17:00:00+05:30")
   ];
   function tick() {
@@ -86,6 +85,7 @@
     [243, 156, 18],  /* haldi marigold */
     [240, 84, 140],  /* sangeet pink */
     [201, 24, 74],   /* wedding deep rose */
+    [235, 120, 130], /* favourite moments coral rose */
     [255, 209, 102]  /* finale gold */
   ];
   function petalColor(p) {
@@ -166,7 +166,7 @@
       scrollTrigger: {
         trigger: "#stagePin",
         start: "top top",
-        end: "+=850%",
+        end: "+=" + Math.round(N * 142) + "%",
         scrub: 1,
         pin: true,
         anticipatePin: 1,
@@ -213,7 +213,6 @@
       if (soloHim && soloHer && coupleImg) {
         gsap.set(coupleImg, { xPercent: -50 });
         const groundShadow = scene.querySelector(".ground-shadow");
-        const herScale = scene.classList.contains("scene-haldi") ? 1.18 : 1;
         /* the couple settles close together in the middle (haldi keeps a
            little playful space), grounded on the scene floor */
         const shrinkX = scene.classList.contains("scene-haldi") ? 24 : 7;
@@ -239,10 +238,10 @@
             { scale: 1, duration: 0.5, ease: "power1.out" },
             { scale: 0.62, duration: 0.85, ease: "power1.out" }
           ] }, S + 0.05);
-        tl.fromTo(soloHer, { scale: 1.06 * herScale },
+        tl.fromTo(soloHer, { scale: 1.06 },
           { keyframes: [
-            { scale: herScale, duration: 0.5, ease: "power1.out" },
-            { scale: 0.62 * herScale, duration: 0.85, ease: "power1.out" }
+            { scale: 1, duration: 0.5, ease: "power1.out" },
+            { scale: 0.62, duration: 0.85, ease: "power1.out" }
           ] }, S + 0.05);
         tl.fromTo(coupleImg, { autoAlpha: 0, scale: 1.06, transformOrigin: "50% 100%" },
           { autoAlpha: 1, scale: 1, duration: 0.5, ease: "power1.out" }, S + 1.05);
@@ -401,38 +400,6 @@
       if (music.paused) { musicWanted = true; tryPlayMusic(); }
       else { musicWanted = false; music.pause(); }
       setTimeout(updateMusicUI, 60);
-    });
-  }
-
-  /* ---------- add all events to calendar (.ics download) ---------- */
-  const addAllBtn = document.getElementById("addAllBtn");
-  if (addAllBtn) {
-    addAllBtn.addEventListener("click", function () {
-      const icsEsc = function (s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,"); };
-      const ev = function (uid, sum, loc, start, end) {
-        return [
-          "BEGIN:VEVENT", "UID:" + uid, "DTSTAMP:20261212T000000Z",
-          "DTSTART;TZID=Asia/Kolkata:" + start, "DTEND;TZID=Asia/Kolkata:" + end,
-          "SUMMARY:" + icsEsc(sum), "LOCATION:" + icsEsc(loc),
-          "DESCRIPTION:" + icsEsc(sum + " — Pragati & Vinkush wedding celebrations"),
-          "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(sum), "END:VALARM",
-          "END:VEVENT"
-        ].join("\r\n");
-      };
-      const body = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pragati Vinkush Wedding//EN", "CALSCALE:GREGORIAN",
-        ev("haldi-20270227@pragati-vinkush", "Phoolon Wali Haldi", "MK Hotel, Amritsar", "20270227T130000", "20270227T153000"),
-        ev("sangeet-20270227@pragati-vinkush", "Sangeet & Engagement", "MK Hotel, Amritsar", "20270227T200000", "20270227T223000"),
-        ev("wedding-20270228@pragati-vinkush", "The Wedding", "Sarovar Premier, Amritsar (Formerly known as Circuit House)", "20270228T170000", "20270228T200000"),
-        "END:VCALENDAR"
-      ].join("\r\n");
-      const blob = new Blob(["\ufeff" + body], { type: "text/calendar;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "Pragati-Vinkush-Wedding-Events.ics";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     });
   }
 

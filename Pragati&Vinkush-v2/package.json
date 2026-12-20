@@ -5,7 +5,7 @@
   "engines": {
     "node": ">=18"
   },
-  "description": "Pragati and Vinkush wedding invite 2.0 - swipe story in the V5 scroll-film design",
+  "description": "Pragati and Vinkush wedding invite 2.0 - swipe story in the V8 scroll-film design (V7 snapshot in versions/V7)",
   "scripts": {
     "start": "node server.js"
   }
