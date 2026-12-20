@@ -12,6 +12,7 @@ body {
   color: var(--ink-dark);
   background: #57101e;
   overflow-x: hidden;
+  overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; }
@@ -105,7 +106,10 @@ body.filming .invite, body.static .invite { opacity: 1; }
   display: flex; flex-direction: column; align-items: center;
 }
 /* filming mode: one pinned stage, scenes stacked like film frames */
-body.filming #stagePin { height: 100svh; }
+/* lvh (largest viewport) so the pinned stage always fills the screen: when the
+   mobile URL bar hides, the viewport grows to lvh and 100svh would leave a
+   maroon strip of body background showing below the stage */
+body.filming #stagePin { height: 100vh; height: 100lvh; }
 body.filming .invite { height: 100%; }
 body.filming .scene {
   position: absolute; inset: 0; min-height: 0; height: 100%;

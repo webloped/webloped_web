@@ -144,7 +144,20 @@
   }
   sizeCanvas();
   if (reduced) frame(0); else requestAnimationFrame(frame);
-  window.addEventListener("resize", function () { sizeCanvas(); if (reduced) frame(0); });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth !== W) {
+      sizeCanvas(); /* real resize / orientation: rebuild petals */
+    } else {
+      /* height-only change (mobile URL bar toggling): stretch the canvas
+         to cover the new height without scattering the petals */
+      H = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = W + "px"; canvas.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    if (reduced) frame(0);
+  });
 
   /* ---------- mode: pinned film, or calm static stack ---------- */
   const scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
@@ -159,6 +172,9 @@
   if (hasGsap && !reduced) {
     document.body.classList.add("filming");
     gsap.registerPlugin(ScrollTrigger);
+    /* mobile URL bar show/hide only changes viewport height: don't let those
+       resizes re-measure the pin (that made the whole invite jump/shift) */
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const STEP = 1.72, SEG = 2.0, N = scenes.length;
     const tl = gsap.timeline({
