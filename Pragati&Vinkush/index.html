@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pragati &amp; Vinkush — Wedding Invite</title>
-<meta name="description" content="Pragati and Vinkush are getting married. 27–28 February 2027, Amritsar. Phoolon Ki Haldi, Shagun, Sangeet, Engagement and the Wedding Ceremony.">
+<meta name="description" content="Two best friends who never let the other win, now joining as one team for life. Pragati and Vinkush are getting married, 27–28 February 2027, Amritsar.">
 <meta name="theme-color" content="#7a1626">
 <meta property="og:title" content="Pragati &amp; Vinkush — 27–28 February 2027, Amritsar">
-<meta property="og:description" content="Scroll our celebration: Phoolon Ki Haldi, Shagun, Sangeet &amp; Engagement, and the Wedding Ceremony.">
-<meta property="og:image" content="assets/illu-hero.jpg">
+<meta property="og:description" content="Two best friends who never let the other win, now joining as one team for life">
+<meta property="og:image" content="assets/couple-cover-new.jpg">
 <meta property="og:type" content="website">
-<script>document.documentElement.className += " js"; try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}</script>
+<script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=v6.1">
+<link rel="stylesheet" href="style.css?v=v16">
 </head>
 <body>
 
@@ -27,10 +27,12 @@
 
 <nav class="chapters" aria-label="Invite chapters">
   <button type="button" data-target="0" class="active"><span>Cover</span></button>
-  <button type="button" data-target="1"><span>Haldi</span></button>
-  <button type="button" data-target="2"><span>Sangeet</span></button>
-  <button type="button" data-target="3"><span>Wedding</span></button>
-  <button type="button" data-target="4"><span>Finale</span></button>
+  <button type="button" data-target="1"><span>How we met</span></button>
+  <button type="button" data-target="2"><span>Haldi</span></button>
+  <button type="button" data-target="3"><span>Sangeet</span></button>
+  <button type="button" data-target="4"><span>Wedding</span></button>
+  <button type="button" data-target="5"><span>Favourite moments</span></button>
+  <button type="button" data-target="6"><span>Finale</span></button>
 </nav>
 
 <button id="playBtn" type="button" aria-label="Play film">
@@ -42,7 +44,7 @@
 <div id="stagePin">
 <main id="stage" class="invite">
 
-  <!-- ============ COVER · HERO SCENE ============ -->
+  <!-- ============ SCENE 0 · COVER ============ -->
   <section class="scene scene-cover" data-scene="0">
     <div class="bgimg"><img src="assets/scene-hero.jpg" alt="" fetchpriority="high"></div>
     <div class="scrim scrim-soft"></div>
@@ -53,50 +55,84 @@
       <p class="invite-line t-el t-early">With folded hands, we invite you to the wedding of</p>
 
       <div class="chars">
-        <img class="solo him" src="assets/solo-hero-him.png" alt="Illustration of Vinkush in an ivory sherwani with a maroon stole" fetchpriority="high">
-        <img class="solo her" src="assets/solo-hero-her.png" alt="Illustration of Pragati in a blush pink lehenga" fetchpriority="high">
-        <img class="couple-img" src="assets/couple-hero.jpg" alt="Illustration of Pragati and Vinkush holding hands in a palace garden at dusk" fetchpriority="high">
+        <div class="ground-shadow" aria-hidden="true"></div>
+        <img class="solo him" src="assets/solo-cover-him.png" alt="Illustration of Vinkush in a navy blazer and cream turtleneck" fetchpriority="high">
+        <img class="solo her" src="assets/solo-cover-her.png" alt="Illustration of Pragati in an elegant navy dress" fetchpriority="high">
+        <img class="couple-img couple-cutout" src="assets/couple-cover-cutout.png" alt="Pragati and Vinkush holding hands in smart navy outfits, standing together in the palace garden" fetchpriority="high">
       </div>
 
       <h1 class="names t-el t-early">
         <span class="name">Pragati</span><span class="amp" aria-hidden="true">&amp;</span><span class="name">Vinkush</span>
       </h1>
-      <p class="names-sub t-el t-early">We are getting married</p>
+      <p class="cover-story t-el t-early">Two best friends who never let the other win, now joining as one team for life</p>
       <p class="date-pill t-el t-early">27 – 28 February 2027 · Amritsar</p>
-
-      <div class="countdown t-el t-early" aria-label="Countdown to the celebrations">
-        <div><strong id="cd-d">–</strong><small>Days</small></div>
-        <div><strong id="cd-h">–</strong><small>Hours</small></div>
-        <div><strong id="cd-m">–</strong><small>Mins</small></div>
-        <div><strong id="cd-s">–</strong><small>Secs</small></div>
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <span class="scroll-hint-text">Scroll Slowly</span>
+        <svg class="scroll-hint-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l7 7 7-7"/></svg>
       </div>
     </div>
-
-    <p class="scroll-slowly" id="scrollSlowly" aria-hidden="true">
-      <span class="ss-text">scroll slowly</span>
-      <svg class="ss-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5 12 16l7-6.5" fill="none" stroke="#ffe9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </p>
   </section>
 
-  <!-- ============ SCENE 1 · PHOOLON KI HALDI ============ -->
-  <section class="scene scene-haldi" data-scene="1">
+  <!-- ============ SCENE 1 · HOW WE MET (TORONTO) ============ -->
+  <section class="scene scene-banter" data-scene="1">
+    <div class="bgimg"><img src="assets/scene-toronto.jpg" alt="" loading="lazy"></div>
+    <div class="scrim scrim-light"></div>
+    <svg class="toran" data-colors="#e67e22,#c0392b,#f39c12 center:#7a2e0e" viewBox="0 0 480 76" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+    <div class="scene-inner">
+      <p class="script-kicker t-el t-early">where it all began</p>
+      <h2 class="scene-title t-el t-early">How We <em>Met</em></h2>
+
+      <div class="chars">
+        <div class="ground-shadow" aria-hidden="true"></div>
+        <img class="solo him" src="assets/solo-casual-him.png" alt="Illustration of Vinkush in a grey overcoat, black turtleneck and jeans" loading="lazy">
+        <img class="solo her" src="assets/solo-casual-her.png" alt="Illustration of Pragati in a long black coat and jeans" loading="lazy">
+        <img class="couple-img" src="assets/couple-casual.jpg" alt="Illustration of Pragati and Vinkush playfully arguing and laughing in Queen's Park, Toronto, in front of the pink sandstone legislative building in autumn" loading="lazy">
+      </div>
+
+      <article class="detail-card chat-card t-el t-late">
+        <div class="card-orn" aria-hidden="true"><span class="orn-line"></span><span class="orn-dia"></span><span class="orn-line"></span></div>
+        <div class="chat-row her">
+          <span class="who">Her</span>
+          <p class="bubble">I&rsquo;m right.</p>
+        </div>
+        <div class="chat-row him">
+          <span class="who">Him</span>
+          <p class="bubble">No, I&rsquo;m right.</p>
+        </div>
+        <div class="chat-row her">
+          <span class="who">Her</span>
+          <p class="bubble">No, you hang up first.</p>
+        </div>
+        <div class="chat-row him">
+          <span class="who">Him</span>
+          <p class="bubble">Fine, I&rsquo;m right.</p>
+        </div>
+        <p class="card-note verdict">Verdict: undecided. Come celebrate with us and be the judge.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2 · PHOOLON WALI HALDI ============ -->
+  <section class="scene scene-haldi" data-scene="2">
     <div class="bgimg"><img src="assets/scene-haldi.jpg" alt="" loading="lazy"></div>
     <div class="scrim scrim-light"></div>
     <svg class="toran" data-colors="#f39c12,#e67e22,#f7b733 center:#9a5b00" viewBox="0 0 480 76" preserveAspectRatio="none" aria-hidden="true"></svg>
 
     <div class="scene-inner">
       <p class="script-kicker t-el t-early">the first celebration</p>
-      <h2 class="scene-title t-el t-early">Phoolon Ki <em>Haldi</em></h2>
+      <h2 class="scene-title t-el t-early">Phoolon Wali <em>Haldi</em></h2>
 
       <div class="chars">
-        <img class="solo him" src="assets/solo-haldi-him.png" alt="Illustration of Vinkush throwing marigold petals in a yellow kurta" loading="lazy">
-        <img class="solo her" src="assets/solo-haldi-her.png" alt="Illustration of Pragati with a marigold crown throwing petals" loading="lazy">
-        <img class="couple-img" src="assets/couple-haldi.jpg" alt="Illustration of Pragati and Vinkush laughing together in yellow outfits with marigolds" loading="lazy">
+        <div class="ground-shadow" aria-hidden="true"></div>
+        <img class="solo him" src="assets/solo-haldi-him-v8.png" alt="Illustration of Vinkush throwing marigold petals in a yellow kurta" loading="lazy">
+        <img class="solo her" src="assets/solo-haldi-her-v8.png" alt="Illustration of Pragati in a yellow saree with a marigold crown throwing petals" loading="lazy">
+        <img class="couple-img" src="assets/couple-haldi-v8.jpg" alt="Illustration of Pragati in a yellow saree and Vinkush in a yellow kurta laughing together with marigolds" loading="lazy">
       </div>
 
       <article class="detail-card t-el t-late">
         <div class="card-orn" aria-hidden="true"><span class="orn-line"></span><span class="orn-dia"></span><span class="orn-line"></span></div>
-        <p class="card-note">A sunny morning of marigolds, dhol beats and golden haldi. Come in your happiest yellows.</p>
+        <p class="card-note">Who gets ambushed with haldi first? Start running.</p>
         <div class="row">
           <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
           <p><span>Saturday, 27th February 2027</span></p>
@@ -109,79 +145,78 @@
           <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
           <p><span>MK Hotel, Amritsar</span></p>
         </div>
+        <div class="dresscode">
+          <p class="dc-label">Dress Code (Optional)</p>
+          <p class="dc-theme">Sunshine &amp; Marigold</p>
+          <div class="dc-swatches" aria-hidden="true"><span style="background:#ffc91f"></span><span style="background:#e8930c"></span><span style="background:#f26d21"></span><span style="background:#fff1cf"></span></div>
+          <p class="dc-desc">Bring the sunshine in shades of yellow, mustard, or bright ivory for an afternoon of flowers and laughter.</p>
+        </div>
       </article>
     </div>
   </section>
 
-  <!-- ============ SCENE 2 · SHAGUN, SANGEET & ENGAGEMENT (one scene) ============ -->
-  <section class="scene scene-sangeet" data-scene="2">
+  <!-- ============ SCENE 3 · SANGEET & ENGAGEMENT ============ -->
+  <section class="scene scene-sangeet" data-scene="3">
     <div class="bgimg"><img src="assets/scene-sangeet.jpg" alt="" loading="lazy"></div>
     <div class="scrim scrim-dark"></div>
     <svg class="toran" data-colors="#e75480,#f39c12,#ff8fab center:#ffd166" viewBox="0 0 480 76" preserveAspectRatio="none" aria-hidden="true"></svg>
 
     <div class="scene-inner">
       <p class="script-kicker light t-el t-early">ek shaam, do jashn</p>
-      <h2 class="scene-title light t-el t-early">Shagun, Sangeet <em>&amp; Engagement</em></h2>
-
-      <p class="shared-when t-el t-late">Saturday, 27th February 2027 · MK Hotel, Amritsar</p>
+      <h2 class="scene-title light t-el t-early">Sangeet <em>&amp; Engagement</em></h2>
 
       <div class="chars">
+        <div class="ground-shadow" aria-hidden="true"></div>
         <img class="solo him" src="assets/solo-sangeet-him.png" alt="Illustration of Vinkush dancing in a navy sherwani" loading="lazy">
         <img class="solo her" src="assets/solo-sangeet-her.png" alt="Illustration of Pragati twirling in a magenta lehenga" loading="lazy">
         <img class="couple-img" src="assets/couple-sangeet.jpg" alt="Illustration of Pragati and Vinkush dancing together at the sangeet" loading="lazy">
       </div>
 
-      <div class="duo-row">
-        <article class="detail-card compact t-el t-late">
-          <p class="card-tag">Shagun Ceremony</p>
-          <p class="card-when"><span class="t">6:00 PM</span> <span class="onw">onwards</span></p>
-          <div class="card-orn mini" aria-hidden="true"><span class="orn-line"></span><span class="orn-dia"></span><span class="orn-line"></span></div>
-          <div class="row">
-            <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            <p>27th February 2027</p>
-          </div>
-          <div class="row">
-            <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            <p>MK Hotel, Amritsar</p>
-          </div>
-        </article>
-
-        <article class="detail-card compact t-el t-late">
-          <p class="card-tag">Sangeet &amp; Engagement</p>
-          <p class="card-when"><span class="t">8:00 PM</span> <span class="onw">onwards</span></p>
-          <div class="card-orn mini" aria-hidden="true"><span class="orn-line"></span><span class="orn-dia"></span><span class="orn-line"></span></div>
-          <div class="row">
-            <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            <p>27th February 2027</p>
-          </div>
-          <div class="row">
-            <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            <p>MK Hotel, Amritsar</p>
-          </div>
-        </article>
-      </div>
+      <article class="detail-card t-el t-late">
+        <div class="card-orn" aria-hidden="true"><span class="orn-line"></span><span class="orn-dia"></span><span class="orn-line"></span></div>
+        <p class="card-note">Our daily bickering, now with a DJ. No hanging up on the dance floor.</p>
+        <div class="row">
+          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <p><span>Saturday, 27th February 2027</span></p>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <p><span>8:00 PM</span> onwards</p>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <p><span>MK Hotel, Amritsar</span></p>
+        </div>
+        <div class="dresscode">
+          <p class="dc-label">Dress Code (Optional)</p>
+          <p class="dc-theme">Starry Night Glam</p>
+          <div class="dc-swatches" aria-hidden="true"><span style="background:#17121f"></span><span style="background:#0e5a43"></span><span style="background:#9b1b4a"></span><span style="background:#d4af37"></span></div>
+          <p class="dc-desc">Think cocktail glam—rich dark hues, jewel tones, or a touch of shimmer made for the dance floor.</p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- ============ SCENE 3 · WEDDING CEREMONY ============ -->
-  <section class="scene scene-wedding" data-scene="3">
-    <div class="bgimg"><img src="assets/scene-wedding.jpg" alt="" loading="lazy"></div>
+  <!-- ============ SCENE 4 · THE WEDDING ============ -->
+  <section class="scene scene-wedding" data-scene="4">
+    <div class="bgimg"><img src="assets/scene-shagun.jpg" alt="" loading="lazy"></div>
     <div class="scrim scrim-warm"></div>
-    <svg class="toran" data-colors="#c9184a,#f39c12,#e75480 center:#ffd166" viewBox="0 0 480 76" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <svg class="toran" data-colors="#e75480,#ffb3c6,#ffd166 center:#c9184a" viewBox="0 0 480 76" preserveAspectRatio="none" aria-hidden="true"></svg>
 
     <div class="scene-inner">
       <p class="script-kicker light t-el t-early">the big day</p>
-      <h2 class="scene-title light t-el t-early">The Wedding <em>Ceremony</em></h2>
+      <h2 class="scene-title light t-el t-early">The <em>Wedding</em></h2>
 
       <div class="chars">
-        <img class="solo him" src="assets/solo-wedding-him.png" alt="Illustration of Vinkush in an ivory sherwani holding a garland" loading="lazy">
-        <img class="solo her" src="assets/solo-wedding-her-v2.png" alt="Illustration of Pragati in a red bridal lehenga holding a flower garland in both hands" loading="lazy">
-        <img class="couple-img" src="assets/couple-wedding.jpg" alt="Illustration of Pragati and Vinkush exchanging garlands under a mandap" loading="lazy">
+        <div class="ground-shadow" aria-hidden="true"></div>
+        <img class="solo him" src="assets/solo-hero-him.png" alt="Illustration of Vinkush in an ivory sherwani with a maroon stole" loading="lazy">
+        <img class="solo her" src="assets/solo-hero-her.png" alt="Illustration of Pragati in a blush pink lehenga" loading="lazy">
+        <img class="couple-img" src="assets/couple-shagun.jpg" alt="Illustration of Pragati and Vinkush in traditional wedding outfits with folded hands during a blessing ceremony as petals fall" loading="lazy">
       </div>
 
       <article class="detail-card t-el t-late">
         <div class="card-orn" aria-hidden="true"><span class="orn-line"></span><span class="orn-dia"></span><span class="orn-line"></span></div>
-        <p class="card-note">Pheras, varmala and a lifetime beginning. Join us as two stories become one.</p>
+        <p class="card-note">We promise to love each other forever and still argue about what to eat.</p>
         <div class="row">
           <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
           <p><span>Sunday, 28th February 2027</span></p>
@@ -194,12 +229,47 @@
           <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
           <p><span>Sarovar Premier, Amritsar</span><small>(Formerly known as Circuit House)</small></p>
         </div>
+        <div class="dresscode">
+          <p class="dc-label">Dress Code (Optional)</p>
+          <p class="dc-theme">Garden Pastels</p>
+          <div class="dc-swatches" aria-hidden="true"><span style="background:#f4c6d8"></span><span style="background:#b5c9a4"></span><span style="background:#bfdceb"></span><span style="background:#fff8ec"></span></div>
+          <p class="dc-desc">Celebrate with us in airy pastels, light florals, or classic ivory in traditional ethnic attire.</p>
+        </div>
       </article>
     </div>
   </section>
 
-  <!-- ============ SCENE 4 · FINALE ============ -->
-  <section class="scene scene-finale" data-scene="4">
+  <!-- ============ SCENE 5 · FAVOURITE MOMENTS ============ -->
+  <section class="scene scene-moments" data-scene="5">
+    <div class="bgimg"><img src="assets/scene-hero.jpg" alt="" loading="lazy"></div>
+    <div class="scrim scrim-moments"></div>
+    <svg class="toran" data-colors="#e75480,#f39c12,#ffb3c6 center:#ffd166" viewBox="0 0 480 76" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+    <div class="scene-inner">
+      <p class="script-kicker t-el">little pieces of us</p>
+      <h2 class="scene-title t-el">Favourite <em>Moments</em></h2>
+
+      <div class="moments">
+        <div class="moments-row">
+          <figure class="moment-pol t-el" style="--r:-4deg">
+            <img src="assets/moment-leaning.jpg" alt="Pragati and Vinkush leaning against a lamppost in Toronto, smiling at each other" loading="lazy">
+            <figcaption>Leaning on each other. Always.</figcaption>
+          </figure>
+          <figure class="moment-pol t-el" style="--r:4deg">
+            <img src="assets/moment-giggling.jpg" alt="A blurry, giggling moment of Pragati and Vinkush laughing together on a park bench in Toronto" loading="lazy">
+            <figcaption>Blurry? Yes. Giggling? Also yes.</figcaption>
+          </figure>
+        </div>
+        <figure class="moment-pol wide t-el" style="--r:-2deg">
+          <img src="assets/moment-holding-hands.jpeg" alt="Pragati and Vinkush holding hands and laughing under a yellow autumn tree in Toronto" loading="lazy">
+          <figcaption>Holding hands, laughing at nothing.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 6 · FINALE ============ -->
+  <section class="scene scene-finale" data-scene="6">
     <div class="bgimg"><img src="assets/scene-wedding.jpg" style="object-position:50% 24%" alt="" loading="lazy"></div>
     <div class="scrim scrim-finale"></div>
     <svg class="toran" data-colors="#c9184a,#f39c12,#e75480 center:#ffd166" viewBox="0 0 480 76" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -208,15 +278,18 @@
       <p class="script-kicker light t-el">save the dates</p>
       <p class="big-dates t-el">27 · 28 <em>February 2027</em></p>
 
-      <div class="wide-arch t-el">
-        <img src="assets/photo-rosewall.jpg" alt="Pragati and Vinkush smiling together in front of a white rose wall" loading="lazy">
+      <p class="finale-cd-label t-el">Counting down to<br><span>28th February 2027 · 5:00 PM</span></p>
+      <div class="countdown finale-countdown t-el" aria-label="Countdown to the wedding ceremony">
+        <div><strong id="fd-d">–</strong><small>Days</small></div>
+        <div><strong id="fd-h">–</strong><small>Hours</small></div>
+        <div><strong id="fd-m">–</strong><small>Mins</small></div>
+        <div><strong id="fd-s">–</strong><small>Secs</small></div>
       </div>
 
       <div class="summary t-el">
-        <div class="sum-row"><span class="dot d-haldi"></span><p><strong>Phoolon Ki Haldi</strong><small>27 Feb · 1:00 PM · MK Hotel</small></p></div>
-        <div class="sum-row"><span class="dot d-shagun"></span><p><strong>Shagun Ceremony</strong><small>27 Feb · 6:00 PM · MK Hotel</small></p></div>
-        <div class="sum-row"><span class="dot d-sangeet"></span><p><strong>Sangeet &amp; Engagement</strong><small>27 Feb · 8:00 PM · MK Hotel</small></p></div>
-        <div class="sum-row"><span class="dot d-wedding"></span><p><strong>Wedding Ceremony</strong><small>28 Feb · 5:00 PM · Sarovar Premier</small></p></div>
+        <div class="sum-row"><span class="dot d-haldi"></span><p><strong>Phoolon Wali Haldi</strong><small>27 February 2027 · 1:00 PM onwards · MK Hotel, Amritsar</small></p></div>
+        <div class="sum-row"><span class="dot d-sangeet"></span><p><strong>Sangeet &amp; Engagement</strong><small>27 February 2027 · 8:00 PM onwards · MK Hotel, Amritsar</small></p></div>
+        <div class="sum-row"><span class="dot d-wedding"></span><p><strong>The Wedding</strong><small>28 February 2027 · 5:00 PM onwards · Sarovar Premier, Amritsar (formerly Circuit House)</small></p></div>
       </div>
 
       <div class="map-btns t-el">
@@ -230,11 +303,10 @@
         </a>
       </div>
 
-      <div class="cal-row t-el">
-        <button class="map-btn" id="addAllBtn" type="button">
-          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13.5v4M10 15.5h4"/></svg>
-          Add all events to calendar
-        </button>
+      <div class="rsvp t-el" id="rsvpBlock">
+        <p class="rsvp-title">RSVP</p>
+        <p class="rsvp-block-msg">Let us know if you&rsquo;ll be joining us. We can&rsquo;t wait to celebrate together!</p>
+        <button type="button" class="rsvp-btn" id="finaleRsvpBtn">Confirm Your Attendance</button>
       </div>
 
       <p class="closing t-el">Your presence is the greatest gift. We cannot wait to celebrate with you.</p>
@@ -247,8 +319,62 @@
 </main>
 </div>
 
+<!-- RSVP form page: opened only by the Confirm Your Attendance button -->
+<div class="rsvp-overlay" id="rsvpOverlay" hidden>
+  <div class="rsvp-panel" role="dialog" aria-modal="true" aria-labelledby="rsvpPanelTitle">
+    <button type="button" class="rsvp-close" id="rsvpClose" aria-label="Close RSVP form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p class="script-kicker light">be our guest</p>
+    <h2 class="scene-title light rsvp-panel-title" id="rsvpPanelTitle">Will You <em>Join Us?</em></h2>
+
+    <div class="rsvp-card" id="rsvp">
+      <div class="card-orn rsvp-orn" aria-hidden="true"><span class="orn-line"></span><span class="orn-dia"></span><span class="orn-line"></span></div>
+      <p class="rsvp-msg">Let us know if you&rsquo;ll be joining us.<br>We can&rsquo;t wait to celebrate together!</p>
+
+        <form id="rsvpForm" novalidate>
+          <div class="rsvp-field">
+            <label class="rsvp-label" for="rsvpName">Your Name</label>
+            <input class="rsvp-input" id="rsvpName" name="Name" type="text" autocomplete="name" maxlength="80" required>
+          </div>
+
+          <div class="rsvp-field">
+            <span class="rsvp-label" id="rsvpAttendingLabel">Will You Be Attending?</span>
+            <div class="rsvp-seg" role="radiogroup" aria-labelledby="rsvpAttendingLabel">
+              <label class="rsvp-seg-opt">
+                <input type="radio" name="Attending" value="Yes" checked>
+                <span>Joyfully Accepts</span>
+              </label>
+              <label class="rsvp-seg-opt">
+                <input type="radio" name="Attending" value="No">
+                <span>Regretfully Declines</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rsvp-field rsvp-total" id="rsvpTotalField">
+            <span class="rsvp-label" id="rsvpTotalLabel">Total People <small>(including you)</small></span>
+            <div class="rsvp-stepper" role="group" aria-labelledby="rsvpTotalLabel">
+              <button type="button" class="step-btn" id="rsvpMinus" aria-label="One fewer person">&minus;</button>
+              <output class="step-val" id="rsvpTotalVal" aria-live="polite">1</output>
+              <button type="button" class="step-btn" id="rsvpPlus" aria-label="One more person">+</button>
+            </div>
+          </div>
+
+          <p class="rsvp-error" id="rsvpError" role="alert" hidden></p>
+          <button type="submit" class="rsvp-submit" id="rsvpSubmit"><span class="rsvp-submit-text">Send RSVP</span></button>
+          <p class="rsvp-note">Your response goes straight to Pragati &amp; Vinkush.</p>
+        </form>
+
+        <div class="rsvp-done" id="rsvpDone" hidden>
+          <p class="rsvp-done-title">Thank You!</p>
+          <p class="rsvp-done-msg" id="rsvpDoneMsg"></p>
+          <button type="button" class="rsvp-again" id="rsvpAgain">Send another response</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="script.js?v=v6.1"></script>
+<script src="script.js?v=v16"></script>
 </body>
 </html>

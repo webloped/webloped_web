@@ -1,11 +1,11 @@
 {
   "name": "pragati-vinkush-invite",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "engines": {
     "node": ">=18"
   },
-  "description": "Pragati and Vinkush wedding invite - scroll video mobile invite",
+  "description": "Pragati and Vinkush wedding invite 2.0 - swipe story in the V8 scroll-film design (V7 snapshot in versions/V7)",
   "scripts": {
     "start": "node server.js"
   }

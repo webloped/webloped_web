@@ -1,9 +1,9 @@
-/* Pragati & Vinkush — MVP2: one pinned stage, five scrubbed film scenes */
+/* Pragati & Vinkush — swipe story (7 slides) in the V8 pinned scroll-film design */
 (function () {
   "use strict";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* always start at the very beginning, even on reload / back-forward */
-  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  /* always begin at the very start of the invite, never a restored position */
+  if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
   window.scrollTo(0, 0);
 
   /* ---------- marigold torans (generated garland swags) ---------- */
@@ -42,21 +42,28 @@
   }
   document.querySelectorAll(".toran").forEach(buildToran);
 
-  /* ---------- countdown to Phoolon Ki Haldi ---------- */
-  const target = new Date("2027-02-27T13:00:00+05:30").getTime();
-  const cd = {
-    d: document.getElementById("cd-d"), h: document.getElementById("cd-h"),
-    m: document.getElementById("cd-m"), s: document.getElementById("cd-s")
-  };
+  /* ---------- countdown: finale to the Wedding ---------- */
+  function makeCountdown(prefix, iso) {
+    return {
+      at: new Date(iso).getTime(),
+      d: document.getElementById(prefix + "-d"), h: document.getElementById(prefix + "-h"),
+      m: document.getElementById(prefix + "-m"), s: document.getElementById(prefix + "-s")
+    };
+  }
+  const countdowns = [
+    makeCountdown("fd", "2027-02-28T17:00:00+05:30")
+  ];
   function tick() {
-    let diff = Math.max(0, target - Date.now());
-    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
-    const h = Math.floor(diff / 36e5); diff -= h * 36e5;
-    const m = Math.floor(diff / 6e4); diff -= m * 6e4;
-    const s = Math.floor(diff / 1e3);
-    if (cd.d) {
-      cd.d.textContent = d; cd.h.textContent = String(h).padStart(2, "0");
-      cd.m.textContent = String(m).padStart(2, "0"); cd.s.textContent = String(s).padStart(2, "0");
+    for (const cd of countdowns) {
+      let diff = Math.max(0, cd.at - Date.now());
+      const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+      const h = Math.floor(diff / 36e5); diff -= h * 36e5;
+      const m = Math.floor(diff / 6e4); diff -= m * 6e4;
+      const s = Math.floor(diff / 1e3);
+      if (cd.d) {
+        cd.d.textContent = d; cd.h.textContent = String(h).padStart(2, "0");
+        cd.m.textContent = String(m).padStart(2, "0"); cd.s.textContent = String(s).padStart(2, "0");
+      }
     }
   }
   tick(); setInterval(tick, 1000);
@@ -72,22 +79,26 @@
   window.addEventListener("scroll", onScrollProgress, { passive: true });
   onScrollProgress();
 
-  /* ---------- "scroll slowly" hint: visible only at the very start ---------- */
-  const scrollSlowly = document.getElementById("scrollSlowly");
-  function updateScrollSlowly() {
-    if (scrollSlowly) scrollSlowly.classList.toggle("gone", window.scrollY > 32);
+  /* cover "Scroll Slowly" prompt: visible at the top, fades once scrolling starts */
+  var scrollHint = document.getElementById("scrollHint");
+  if (scrollHint) {
+    var updateHint = function () {
+      scrollHint.classList.toggle("is-hidden", window.scrollY > 10);
+    };
+    window.addEventListener("scroll", updateHint, { passive: true });
+    updateHint();
   }
-  window.addEventListener("scroll", updateScrollSlowly, { passive: true });
-  updateScrollSlowly();
 
   /* ---------- falling petals, recoloured per scene ---------- */
   const canvas = document.getElementById("petals");
   const ctx = canvas.getContext("2d");
   const stops = [
-    [255, 150, 170], /* hero rose */
+    [255, 150, 170], /* cover rose */
+    [230, 126, 34],  /* Toronto autumn orange */
     [243, 156, 18],  /* haldi marigold */
-    [255, 143, 171], /* sangeet pink */
-    [231, 84, 128],  /* wedding rose */
+    [240, 84, 140],  /* sangeet pink */
+    [201, 24, 74],   /* wedding deep rose */
+    [235, 120, 130], /* favourite moments coral rose */
     [255, 209, 102]  /* finale gold */
   ];
   function petalColor(p) {
@@ -146,7 +157,20 @@
   }
   sizeCanvas();
   if (reduced) frame(0); else requestAnimationFrame(frame);
-  window.addEventListener("resize", function () { sizeCanvas(); if (reduced) frame(0); });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth !== W) {
+      sizeCanvas(); /* real resize / orientation: rebuild petals */
+    } else {
+      /* height-only change (mobile URL bar toggling): stretch the canvas
+         to cover the new height without scattering the petals */
+      H = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = W + "px"; canvas.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    if (reduced) frame(0);
+  });
 
   /* ---------- mode: pinned film, or calm static stack ---------- */
   const scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
@@ -161,7 +185,8 @@
   if (hasGsap && !reduced) {
     document.body.classList.add("filming");
     gsap.registerPlugin(ScrollTrigger);
-    /* mobile URL-bar show/hide changes height only: do not refresh (no jump) */
+    /* mobile URL bar show/hide only changes viewport height: don't let those
+       resizes re-measure the pin (that made the whole invite jump/shift) */
     ScrollTrigger.config({ ignoreMobileResize: true });
 
     const STEP = 1.72, SEG = 2.0, N = scenes.length;
@@ -170,7 +195,7 @@
       scrollTrigger: {
         trigger: "#stagePin",
         start: "top top",
-        end: "+=850%",
+        end: "+=" + Math.round(N * 142) + "%",
         scrub: 1,
         pin: true,
         anticipatePin: 1,
@@ -215,24 +240,26 @@
       const coupleImg = scene.querySelector(".couple-img");
       const soloHeart = scene.querySelector(".chars .meet-heart");
       if (soloHim && soloHer && coupleImg) {
-        gsap.set(coupleImg, { xPercent: -50, yPercent: -50 });
-        const herScale = scene.classList.contains("scene-haldi") ? 1.18 : 1;
-        /* cover + sangeet + wedding: shrink back together in the middle, exit inwards.
-           haldi only: shrink back apart, exit upwards. */
-        const inward = i !== 1;
-        const shrinkX = inward ? 14 : 64;
+        gsap.set(coupleImg, { xPercent: -50 });
+        const groundShadow = scene.querySelector(".ground-shadow");
+        /* the couple settles close together in the middle (haldi keeps a
+           little playful space), grounded on the scene floor */
+        const shrinkX = scene.classList.contains("scene-haldi") ? 24 : 7;
         /* one smooth glide in: enter from opposite sides, keep drifting
            in while shrinking to couple size (no pauses between moves) */
         tl.fromTo(soloHim, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "power1.out" }, S + 0.05);
         tl.fromTo(soloHer, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "power1.out" }, S + 0.05);
+        if (groundShadow) {
+          tl.fromTo(groundShadow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: "power1.out" }, S + 0.3);
+        }
         tl.fromTo(soloHim, { x: -200, transformOrigin: "50% 100%" },
           { keyframes: [
-            { x: -28, duration: 0.5, ease: "power1.out" },
+            { x: -15, duration: 0.5, ease: "power1.out" },
             { x: -shrinkX, duration: 0.85, ease: "power1.out" }
           ] }, S + 0.05);
         tl.fromTo(soloHer, { x: 200, transformOrigin: "50% 100%" },
           { keyframes: [
-            { x: 28, duration: 0.5, ease: "power1.out" },
+            { x: 15, duration: 0.5, ease: "power1.out" },
             { x: shrinkX, duration: 0.85, ease: "power1.out" }
           ] }, S + 0.05);
         tl.fromTo(soloHim, { scale: 1.06 },
@@ -240,20 +267,20 @@
             { scale: 1, duration: 0.5, ease: "power1.out" },
             { scale: 0.62, duration: 0.85, ease: "power1.out" }
           ] }, S + 0.05);
-        tl.fromTo(soloHer, { scale: 1.06 * herScale },
+        tl.fromTo(soloHer, { scale: 1.06 },
           { keyframes: [
-            { scale: herScale, duration: 0.5, ease: "power1.out" },
-            { scale: 0.62 * herScale, duration: 0.85, ease: "power1.out" }
+            { scale: 1, duration: 0.5, ease: "power1.out" },
+            { scale: 0.62, duration: 0.85, ease: "power1.out" }
           ] }, S + 0.05);
         tl.fromTo(coupleImg, { autoAlpha: 0, scale: 1.06, transformOrigin: "50% 100%" },
           { autoAlpha: 1, scale: 1, duration: 0.5, ease: "power1.out" }, S + 1.05);
         tl.to(soloHim, { autoAlpha: 0, duration: 0.25, ease: "power1.inOut" }, S + 1.18);
         tl.to(soloHer, { autoAlpha: 0, duration: 0.25, ease: "power1.inOut" }, S + 1.18);
         if (!last) {
-          if (inward) {
-            tl.to(coupleImg, { autoAlpha: 0, scale: 0.8, transformOrigin: "50% 50%", duration: 0.42, ease: "power2.in" }, S + 1.68);
-          } else {
-            tl.to(coupleImg, { autoAlpha: 0, y: -34, scale: 0.98, duration: 0.4, ease: "power2.in" }, S + 1.68);
+          /* grounded exit: the artwork settles gently into the floor as it fades */
+          tl.to(coupleImg, { autoAlpha: 0, scale: 0.94, transformOrigin: "50% 100%", duration: 0.42, ease: "power2.in" }, S + 1.68);
+          if (groundShadow) {
+            tl.to(groundShadow, { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, S + 1.68);
           }
         }
       }
@@ -317,13 +344,11 @@
 
     window.addEventListener("load", function () {
       ScrollTrigger.refresh(); onScrollProgress();
-      /* start from the very beginning: no auto-jump into the film */
+      /* stay at the very beginning: the cover entrance plays as the guest scrolls */
       window.scrollTo(0, 0);
-      updateScrollSlowly();
     });
   } else {
     document.body.classList.add("static");
-    window.addEventListener("load", function () { window.scrollTo(0, 0); updateScrollSlowly(); });
   }
 
   /* ---------- background music: auto-start on first interaction ---------- */
@@ -402,39 +427,6 @@
     });
   }
 
-  /* ---------- add all events to calendar (.ics download) ---------- */
-  const addAllBtn = document.getElementById("addAllBtn");
-  if (addAllBtn) {
-    addAllBtn.addEventListener("click", function () {
-      const icsEsc = function (s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,"); };
-      const ev = function (uid, sum, loc, start, end) {
-        return [
-          "BEGIN:VEVENT", "UID:" + uid, "DTSTAMP:20261212T000000Z",
-          "DTSTART;TZID=Asia/Kolkata:" + start, "DTEND;TZID=Asia/Kolkata:" + end,
-          "SUMMARY:" + icsEsc(sum), "LOCATION:" + icsEsc(loc),
-          "DESCRIPTION:" + icsEsc(sum + " — Pragati & Vinkush wedding celebrations"),
-          "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(sum), "END:VALARM",
-          "END:VEVENT"
-        ].join("\r\n");
-      };
-      const body = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pragati Vinkush Wedding//EN", "CALSCALE:GREGORIAN",
-        ev("haldi-20270227@pragati-vinkush", "Phoolon Ki Haldi", "MK Hotel, Amritsar", "20270227T130000", "20270227T153000"),
-        ev("shagun-20270227@pragati-vinkush", "Shagun Ceremony", "MK Hotel, Amritsar", "20270227T180000", "20270227T193000"),
-        ev("sangeet-20270227@pragati-vinkush", "Sangeet & Engagement Ceremony", "MK Hotel, Amritsar", "20270227T200000", "20270227T223000"),
-        ev("wedding-20270228@pragati-vinkush", "Wedding Ceremony", "Sarovar Premier, Amritsar (Formerly known as Circuit House)", "20270228T170000", "20270228T200000"),
-        "END:VCALENDAR"
-      ].join("\r\n");
-      const blob = new Blob(["\ufeff" + body], { type: "text/calendar;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "Pragati-Vinkush-Wedding-Events.ics";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-    });
-  }
-
   /* ---------- play / pause the whole film (5s dwell per scene) ---------- */
   const playBtn = document.getElementById("playBtn");
   let playTl = null, playing = false;
@@ -460,7 +452,7 @@
     const proxy = { y: window.scrollY };
     /* scroll point where this scene's characters are fully in (just before exits) */
     const fullIn = scenes.map(function (s, i2) {
-      return start + ((i2 * 1.72 + 1.58) / filmTl.duration()) * span;
+      return start + ((filmTl.labels["scene" + i2] + 0.08) / filmTl.duration()) * span;
     });
     playTl = gsap.timeline({
       onComplete: function () { playTl = null; playing = false; setPlayUI(); }
@@ -526,5 +518,167 @@
     }
     window.addEventListener("scroll", setDotFromScroll, { passive: true });
     setDotFromScroll();
+  }
+
+  /* ---------- RSVP form -> Google Sheet (columns: Name, Attending, Total People) ---------- */
+  var RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzMw-qllLwGs3RVQr6z39l8kGuy76IFdhLX7JGv9c62cXJyXRh9OdAT1QRtAcdyLE8xbw/exec";
+  var rsvpForm = document.getElementById("rsvpForm");
+  if (rsvpForm) {
+    var nameInput = document.getElementById("rsvpName");
+    var errorEl = document.getElementById("rsvpError");
+    var submitBtn = document.getElementById("rsvpSubmit");
+    var submitText = submitBtn.querySelector(".rsvp-submit-text");
+    var totalField = document.getElementById("rsvpTotalField");
+    var totalVal = document.getElementById("rsvpTotalVal");
+    var minusBtn = document.getElementById("rsvpMinus");
+    var plusBtn = document.getElementById("rsvpPlus");
+    var doneEl = document.getElementById("rsvpDone");
+    var doneMsg = document.getElementById("rsvpDoneMsg");
+    var againBtn = document.getElementById("rsvpAgain");
+    var attendingInputs = rsvpForm.querySelectorAll('input[name="Attending"]');
+    var overlayEl = document.getElementById("rsvpOverlay");
+    var TOTAL_MIN = 1, TOTAL_MAX = 20;
+    var total = 1, sending = false;
+
+    function attendingValue() {
+      /* only Yes/No ever leaves this form, whatever the radios carry */
+      var checked = rsvpForm.querySelector('input[name="Attending"]:checked');
+      var v = checked ? String(checked.value).trim().toLowerCase() : "";
+      return v === "no" ? "No" : "Yes";
+    }
+    function renderTotal() {
+      totalVal.textContent = total;
+      minusBtn.disabled = total <= TOTAL_MIN;
+      plusBtn.disabled = total >= TOTAL_MAX;
+    }
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.hidden = false;
+    }
+    function hideError() {
+      errorEl.textContent = "";
+      errorEl.hidden = true;
+    }
+    function setSending(on) {
+      sending = on;
+      submitBtn.disabled = on;
+      submitBtn.classList.toggle("loading", on);
+      submitText.textContent = on ? "Sending…" : "Send RSVP";
+    }
+    function revealInPanel(el) {
+      /* keep the focused control visible above the mobile keyboard by
+         scrolling the overlay page, never the window behind it */
+      if (!overlayEl || !el) return;
+      requestAnimationFrame(function () {
+        var r = el.getBoundingClientRect();
+        var vv = window.visualViewport;
+        var limit = vv ? vv.offsetTop + vv.height : window.innerHeight;
+        if (r.bottom > limit - 16) overlayEl.scrollTop += r.bottom - (limit - 16);
+        else if (r.top < 70) overlayEl.scrollTop -= 70 - r.top;
+      });
+    }
+
+    minusBtn.addEventListener("click", function () {
+      total = Math.max(TOTAL_MIN, total - 1); renderTotal();
+    });
+    plusBtn.addEventListener("click", function () {
+      total = Math.min(TOTAL_MAX, total + 1); renderTotal();
+    });
+    attendingInputs.forEach(function (input) {
+      input.addEventListener("change", function () {
+        totalField.classList.toggle("is-hidden", attendingValue() === "No");
+        hideError();
+      });
+    });
+    nameInput.addEventListener("input", function () {
+      if (nameInput.value.trim()) { nameInput.removeAttribute("aria-invalid"); hideError(); }
+    });
+    rsvpForm.addEventListener("focusin", function (e) {
+      revealInPanel(e.target);
+      setTimeout(function () { revealInPanel(e.target); }, 350);
+    });
+
+    rsvpForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (sending) return;
+      var name = nameInput.value.replace(/\s+/g, " ").trim();
+      if (!name) {
+        nameInput.setAttribute("aria-invalid", "true");
+        showError("Please tell us your name so we can save your place.");
+        nameInput.focus();
+        return;
+      }
+      var attending = attendingValue();
+      var payloadTotal = attending === "Yes" ? total : 0;
+      /* form-encoded POST feeds Apps Script doPost via e.parameter (the
+         standard Sheets pattern); the GET carries the same fields for
+         deployments wired to doGet instead */
+      var params = new URLSearchParams({
+        "Name": name, "Attending": attending, "Total People": String(payloadTotal),
+        "name": name, "attending": attending, "totalPeople": String(payloadTotal)
+      });
+      hideError();
+      setSending(true);
+      fetch(RSVP_ENDPOINT + "?" + params.toString(), { method: "GET", mode: "no-cors" }).catch(function () { /* POST below is primary */ });
+      fetch(RSVP_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: params.toString()
+      }).then(function () {
+        setSending(false);
+        doneMsg.textContent = attending === "Yes"
+          ? (payloadTotal === 1
+            ? "We've saved your place. We can't wait to celebrate together!"
+            : "We've saved your places for " + payloadTotal + " people. We can't wait to celebrate together!")
+          : "We'll miss you at the celebration, but thank you for letting us know.";
+        rsvpForm.hidden = true;
+        doneEl.hidden = false;
+        document.getElementById("rsvp").classList.add("is-done");
+        revealInPanel(doneEl);
+      }).catch(function () {
+        setSending(false);
+        showError("We couldn't send your RSVP just now. Please check your connection and try again.");
+      });
+    });
+
+    againBtn.addEventListener("click", function () {
+      rsvpForm.reset();
+      total = 1; renderTotal();
+      totalField.classList.remove("is-hidden");
+      nameInput.removeAttribute("aria-invalid");
+      hideError();
+      doneEl.hidden = true;
+      rsvpForm.hidden = false;
+      document.getElementById("rsvp").classList.remove("is-done");
+      nameInput.focus({ preventScroll: true });
+    });
+
+    /* the form page opens only from the Confirm Your Attendance button */
+    var finaleRsvpBtn = document.getElementById("finaleRsvpBtn");
+    var overlay = document.getElementById("rsvpOverlay");
+    var closeBtn = document.getElementById("rsvpClose");
+    function openForm() {
+      if (!overlay) return;
+      overlay.hidden = false;
+      document.body.classList.add("rsvp-locked");
+      setTimeout(function () { nameInput.focus({ preventScroll: true }); }, 60);
+    }
+    function closeForm() {
+      if (!overlay) return;
+      overlay.hidden = true;
+      document.body.classList.remove("rsvp-locked");
+      if (finaleRsvpBtn) finaleRsvpBtn.focus({ preventScroll: true });
+    }
+    if (finaleRsvpBtn) finaleRsvpBtn.addEventListener("click", openForm);
+    if (closeBtn) closeBtn.addEventListener("click", closeForm);
+    if (overlay) {
+      overlay.addEventListener("click", function (e) { if (e.target === overlay) closeForm(); });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && overlay && !overlay.hidden) closeForm();
+    });
+
+    renderTotal();
   }
 })();
