@@ -2,6 +2,9 @@
 (function () {
   "use strict";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* always begin at the very start of the invite, never a restored position */
+  if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
 
   /* ---------- marigold torans (generated garland swags) ---------- */
   function buildToran(svg) {
@@ -75,6 +78,16 @@
   }
   window.addEventListener("scroll", onScrollProgress, { passive: true });
   onScrollProgress();
+
+  /* cover "Scroll Slowly" prompt: visible at the top, fades once scrolling starts */
+  var scrollHint = document.getElementById("scrollHint");
+  if (scrollHint) {
+    var updateHint = function () {
+      scrollHint.classList.toggle("is-hidden", window.scrollY > 10);
+    };
+    window.addEventListener("scroll", updateHint, { passive: true });
+    updateHint();
+  }
 
   /* ---------- falling petals, recoloured per scene ---------- */
   const canvas = document.getElementById("petals");
@@ -331,13 +344,8 @@
 
     window.addEventListener("load", function () {
       ScrollTrigger.refresh(); onScrollProgress();
-      /* auto-play the cover entrance: glide to the cover hold point,
-         the scrub catch-up animates the characters and names in */
-      setTimeout(function () {
-        const frac = filmTl.labels["scene0"] / filmTl.duration();
-        const y = filmST.start + frac * (filmST.end - filmST.start);
-        window.scrollTo(0, y);
-      }, 60);
+      /* stay at the very beginning: the cover entrance plays as the guest scrolls */
+      window.scrollTo(0, 0);
     });
   } else {
     document.body.classList.add("static");
@@ -510,5 +518,167 @@
     }
     window.addEventListener("scroll", setDotFromScroll, { passive: true });
     setDotFromScroll();
+  }
+
+  /* ---------- RSVP form -> Google Sheet (columns: Name, Attending, Total People) ---------- */
+  var RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzMw-qllLwGs3RVQr6z39l8kGuy76IFdhLX7JGv9c62cXJyXRh9OdAT1QRtAcdyLE8xbw/exec";
+  var rsvpForm = document.getElementById("rsvpForm");
+  if (rsvpForm) {
+    var nameInput = document.getElementById("rsvpName");
+    var errorEl = document.getElementById("rsvpError");
+    var submitBtn = document.getElementById("rsvpSubmit");
+    var submitText = submitBtn.querySelector(".rsvp-submit-text");
+    var totalField = document.getElementById("rsvpTotalField");
+    var totalVal = document.getElementById("rsvpTotalVal");
+    var minusBtn = document.getElementById("rsvpMinus");
+    var plusBtn = document.getElementById("rsvpPlus");
+    var doneEl = document.getElementById("rsvpDone");
+    var doneMsg = document.getElementById("rsvpDoneMsg");
+    var againBtn = document.getElementById("rsvpAgain");
+    var attendingInputs = rsvpForm.querySelectorAll('input[name="Attending"]');
+    var overlayEl = document.getElementById("rsvpOverlay");
+    var TOTAL_MIN = 1, TOTAL_MAX = 20;
+    var total = 1, sending = false;
+
+    function attendingValue() {
+      /* only Yes/No ever leaves this form, whatever the radios carry */
+      var checked = rsvpForm.querySelector('input[name="Attending"]:checked');
+      var v = checked ? String(checked.value).trim().toLowerCase() : "";
+      return v === "no" ? "No" : "Yes";
+    }
+    function renderTotal() {
+      totalVal.textContent = total;
+      minusBtn.disabled = total <= TOTAL_MIN;
+      plusBtn.disabled = total >= TOTAL_MAX;
+    }
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.hidden = false;
+    }
+    function hideError() {
+      errorEl.textContent = "";
+      errorEl.hidden = true;
+    }
+    function setSending(on) {
+      sending = on;
+      submitBtn.disabled = on;
+      submitBtn.classList.toggle("loading", on);
+      submitText.textContent = on ? "Sending…" : "Send RSVP";
+    }
+    function revealInPanel(el) {
+      /* keep the focused control visible above the mobile keyboard by
+         scrolling the overlay page, never the window behind it */
+      if (!overlayEl || !el) return;
+      requestAnimationFrame(function () {
+        var r = el.getBoundingClientRect();
+        var vv = window.visualViewport;
+        var limit = vv ? vv.offsetTop + vv.height : window.innerHeight;
+        if (r.bottom > limit - 16) overlayEl.scrollTop += r.bottom - (limit - 16);
+        else if (r.top < 70) overlayEl.scrollTop -= 70 - r.top;
+      });
+    }
+
+    minusBtn.addEventListener("click", function () {
+      total = Math.max(TOTAL_MIN, total - 1); renderTotal();
+    });
+    plusBtn.addEventListener("click", function () {
+      total = Math.min(TOTAL_MAX, total + 1); renderTotal();
+    });
+    attendingInputs.forEach(function (input) {
+      input.addEventListener("change", function () {
+        totalField.classList.toggle("is-hidden", attendingValue() === "No");
+        hideError();
+      });
+    });
+    nameInput.addEventListener("input", function () {
+      if (nameInput.value.trim()) { nameInput.removeAttribute("aria-invalid"); hideError(); }
+    });
+    rsvpForm.addEventListener("focusin", function (e) {
+      revealInPanel(e.target);
+      setTimeout(function () { revealInPanel(e.target); }, 350);
+    });
+
+    rsvpForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (sending) return;
+      var name = nameInput.value.replace(/\s+/g, " ").trim();
+      if (!name) {
+        nameInput.setAttribute("aria-invalid", "true");
+        showError("Please tell us your name so we can save your place.");
+        nameInput.focus();
+        return;
+      }
+      var attending = attendingValue();
+      var payloadTotal = attending === "Yes" ? total : 0;
+      /* form-encoded POST feeds Apps Script doPost via e.parameter (the
+         standard Sheets pattern); the GET carries the same fields for
+         deployments wired to doGet instead */
+      var params = new URLSearchParams({
+        "Name": name, "Attending": attending, "Total People": String(payloadTotal),
+        "name": name, "attending": attending, "totalPeople": String(payloadTotal)
+      });
+      hideError();
+      setSending(true);
+      fetch(RSVP_ENDPOINT + "?" + params.toString(), { method: "GET", mode: "no-cors" }).catch(function () { /* POST below is primary */ });
+      fetch(RSVP_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: params.toString()
+      }).then(function () {
+        setSending(false);
+        doneMsg.textContent = attending === "Yes"
+          ? (payloadTotal === 1
+            ? "We've saved your place. We can't wait to celebrate together!"
+            : "We've saved your places for " + payloadTotal + " people. We can't wait to celebrate together!")
+          : "We'll miss you at the celebration, but thank you for letting us know.";
+        rsvpForm.hidden = true;
+        doneEl.hidden = false;
+        document.getElementById("rsvp").classList.add("is-done");
+        revealInPanel(doneEl);
+      }).catch(function () {
+        setSending(false);
+        showError("We couldn't send your RSVP just now. Please check your connection and try again.");
+      });
+    });
+
+    againBtn.addEventListener("click", function () {
+      rsvpForm.reset();
+      total = 1; renderTotal();
+      totalField.classList.remove("is-hidden");
+      nameInput.removeAttribute("aria-invalid");
+      hideError();
+      doneEl.hidden = true;
+      rsvpForm.hidden = false;
+      document.getElementById("rsvp").classList.remove("is-done");
+      nameInput.focus({ preventScroll: true });
+    });
+
+    /* the form page opens only from the Confirm Your Attendance button */
+    var finaleRsvpBtn = document.getElementById("finaleRsvpBtn");
+    var overlay = document.getElementById("rsvpOverlay");
+    var closeBtn = document.getElementById("rsvpClose");
+    function openForm() {
+      if (!overlay) return;
+      overlay.hidden = false;
+      document.body.classList.add("rsvp-locked");
+      setTimeout(function () { nameInput.focus({ preventScroll: true }); }, 60);
+    }
+    function closeForm() {
+      if (!overlay) return;
+      overlay.hidden = true;
+      document.body.classList.remove("rsvp-locked");
+      if (finaleRsvpBtn) finaleRsvpBtn.focus({ preventScroll: true });
+    }
+    if (finaleRsvpBtn) finaleRsvpBtn.addEventListener("click", openForm);
+    if (closeBtn) closeBtn.addEventListener("click", closeForm);
+    if (overlay) {
+      overlay.addEventListener("click", function (e) { if (e.target === overlay) closeForm(); });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && overlay && !overlay.hidden) closeForm();
+    });
+
+    renderTotal();
   }
 })();

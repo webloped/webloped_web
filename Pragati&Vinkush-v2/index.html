@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=v13">
+<link rel="stylesheet" href="style.css?v=v16">
 </head>
 <body>
 
@@ -66,6 +66,10 @@
       </h1>
       <p class="cover-story t-el t-early">Two best friends who never let the other win, now joining as one team for life</p>
       <p class="date-pill t-el t-early">27 – 28 February 2027 · Amritsar</p>
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <span class="scroll-hint-text">Scroll Slowly</span>
+        <svg class="scroll-hint-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l7 7 7-7"/></svg>
+      </div>
     </div>
   </section>
 
@@ -299,11 +303,10 @@
         </a>
       </div>
 
-      <!-- RSVP LINK PLACEHOLDER: replace the href below with the real RSVP URL when ready. -->
-      <div class="rsvp t-el" id="rsvp">
+      <div class="rsvp t-el" id="rsvpBlock">
         <p class="rsvp-title">RSVP</p>
-        <p class="rsvp-msg">Kindly let us know if you&rsquo;ll be joining us. We can&rsquo;t wait to celebrate together!</p>
-        <a class="rsvp-btn" href="https://example.com/rsvp-pragati-vinkush" target="_blank" rel="noopener">Confirm Your Attendance</a>
+        <p class="rsvp-block-msg">Let us know if you&rsquo;ll be joining us. We can&rsquo;t wait to celebrate together!</p>
+        <button type="button" class="rsvp-btn" id="finaleRsvpBtn">Confirm Your Attendance</button>
       </div>
 
       <p class="closing t-el">Your presence is the greatest gift. We cannot wait to celebrate with you.</p>
@@ -316,8 +319,62 @@
 </main>
 </div>
 
+<!-- RSVP form page: opened only by the Confirm Your Attendance button -->
+<div class="rsvp-overlay" id="rsvpOverlay" hidden>
+  <div class="rsvp-panel" role="dialog" aria-modal="true" aria-labelledby="rsvpPanelTitle">
+    <button type="button" class="rsvp-close" id="rsvpClose" aria-label="Close RSVP form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p class="script-kicker light">be our guest</p>
+    <h2 class="scene-title light rsvp-panel-title" id="rsvpPanelTitle">Will You <em>Join Us?</em></h2>
+
+    <div class="rsvp-card" id="rsvp">
+      <div class="card-orn rsvp-orn" aria-hidden="true"><span class="orn-line"></span><span class="orn-dia"></span><span class="orn-line"></span></div>
+      <p class="rsvp-msg">Let us know if you&rsquo;ll be joining us.<br>We can&rsquo;t wait to celebrate together!</p>
+
+        <form id="rsvpForm" novalidate>
+          <div class="rsvp-field">
+            <label class="rsvp-label" for="rsvpName">Your Name</label>
+            <input class="rsvp-input" id="rsvpName" name="Name" type="text" autocomplete="name" maxlength="80" required>
+          </div>
+
+          <div class="rsvp-field">
+            <span class="rsvp-label" id="rsvpAttendingLabel">Will You Be Attending?</span>
+            <div class="rsvp-seg" role="radiogroup" aria-labelledby="rsvpAttendingLabel">
+              <label class="rsvp-seg-opt">
+                <input type="radio" name="Attending" value="Yes" checked>
+                <span>Joyfully Accepts</span>
+              </label>
+              <label class="rsvp-seg-opt">
+                <input type="radio" name="Attending" value="No">
+                <span>Regretfully Declines</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rsvp-field rsvp-total" id="rsvpTotalField">
+            <span class="rsvp-label" id="rsvpTotalLabel">Total People <small>(including you)</small></span>
+            <div class="rsvp-stepper" role="group" aria-labelledby="rsvpTotalLabel">
+              <button type="button" class="step-btn" id="rsvpMinus" aria-label="One fewer person">&minus;</button>
+              <output class="step-val" id="rsvpTotalVal" aria-live="polite">1</output>
+              <button type="button" class="step-btn" id="rsvpPlus" aria-label="One more person">+</button>
+            </div>
+          </div>
+
+          <p class="rsvp-error" id="rsvpError" role="alert" hidden></p>
+          <button type="submit" class="rsvp-submit" id="rsvpSubmit"><span class="rsvp-submit-text">Send RSVP</span></button>
+          <p class="rsvp-note">Your response goes straight to Pragati &amp; Vinkush.</p>
+        </form>
+
+        <div class="rsvp-done" id="rsvpDone" hidden>
+          <p class="rsvp-done-title">Thank You!</p>
+          <p class="rsvp-done-msg" id="rsvpDoneMsg"></p>
+          <button type="button" class="rsvp-again" id="rsvpAgain">Send another response</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="script.js?v=v13"></script>
+<script src="script.js?v=v16"></script>
 </body>
 </html>
